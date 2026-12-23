@@ -1,0 +1,16 @@
+{
+  "_readMe": [
+    "Merged into tools/harness.config.json when the java pack is installed. tests.filePatterns of",
+    "several packs are JOINED with each other; every other array replaces. A project with a second",
+    "stack keeps one tests.runner: choose it. Gradle: change `command` and `reports` to",
+    "'./gradlew test --continue' and ['**/build/test-results/*']."
+  ],
+  "tests": {
+    "filePatterns": ["**/*Test.java", "**/*Tests.java", "**/*IT.java", "**/*Test.kt", "**/*Tests.kt"],
+    "runner": {
+      "format": "junit-xml",
+      "command": "./mvnw -B verify -Dmaven.test.failure.ignore=true",
+      "reports": ["**/target/surefire-reports", "**/target/failsafe-reports"]
+    }
+  }
+}

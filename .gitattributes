@@ -1,0 +1,8 @@
+# Every file in this repository is copied into other repositories, sometimes byte for byte.
+# A Windows clone with core.autocrlf=true would hand CRLF to the destination, and the
+# frontmatter readers in tools/ identify a block by "---" followed by a line break.
+* text=auto eol=lf
+# a shell script with CRLF does not run
+.githooks/* text eol=lf
+*.png binary
+*.jpg binary

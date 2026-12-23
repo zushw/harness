@@ -1,0 +1,11 @@
+{
+  "_readMe": [
+    "Merged into tools/harness.config.json when the python pack is installed. tests.filePatterns of",
+    "several packs are JOINED with each other; every other array replaces. A project with a second",
+    "stack keeps one tests.runner: choose it."
+  ],
+  "tests": {
+    "filePatterns": ["**/test_*.py", "**/*_test.py"],
+    "runner": { "format": "junit-xml", "command": "pytest -q --junitxml={out}" }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "_readMe": [
+    "Runtime configuration of the harness for THIS repository — the harness runs its own harness",
+    "on itself. Destinations receive boilerplate/tools/harness.config.json instead, which carries",
+    "the defaults and every key explained.",
+    "",
+    "Read at runtime by the hooks and by tools/docs-check.mjs. Nothing in .claude/ has",
+    "placeholders: the rules say 'the integration branch' and this file says which one."
+  ],
+  "project": { "name": "harness", "repository": "zushw/harness" },
+  "branches": { "integration": "main", "release": "main", "pushToReleaseDeploys": false },
+  "paths": {
+    "stateBoard": "docs/dev/state.md",
+    "adr": "docs/adr",
+    "businessRules": "docs/business-rules",
+    "stages": "docs/stages",
+    "roadmap": "docs/roadmap",
+    "roadmapIndex": "docs/roadmap.md",
+    "docsRoots": ["docs", ".claude", "boilerplate", "stacks"],
+    "historyDirName": "history",
+    "sourceRoots": ["tools", "scripts"],
+    "testRoots": []
+  },
+  "tests": {
+    "filePatterns": ["**/*.spec.*", "**/*.test.*"],
+    "runner": { "command": "node --test", "format": "none" }
+  },
+  "architecture": { "style": null, "layers": [] },
+  "packageManager": null,
+  "packageManagerBuiltins": null,
+  "siblingRepos": [],
+  "externalPaths": [".temp/"],
+  "boundedContexts": ["harness"],
+  "adr": { "maxLines": 80 },
+  "staleMarkerDays": 30,
+  "envExample": null,
+  "extensions": [],
+  "hooksTest": { "prToIntegration": null, "prToRelease": null },
+  "_verificationWhy": [
+    "This repository's tests are its gates: the hooks test, the skills validation and the install",
+    "smoke, all run by self-check — so those are what 'the tests ran' means here. There is no test",
+    "FILE beside a tool (the hooks test is one file covering every hook), so requireTestChange is",
+    "off: it would ask for a change that has no home. Every key is explained in",
+    "boilerplate/tools/harness.config.json."
+  ],
+  "verification": {
+    "afterEdit": [{ "files": ["tools/*.mjs", "scripts/*.mjs"], "command": "node --check {file}", "timeoutMs": 5000 }],
+    "testCommandPattern": "(self-check|hooks-test|validate-skills|install-smoke)\\.mjs",
+    "stop": { "requireTestChange": false }
+  },
+  "floors": {
+    "businessRuleFiles": 0,
+    "adrs": 0,
+    "testFiles": 0,
+    "markdowns": 20,
+    "skills": 8,
+    "documents": 20,
+    "citedCommits": 0,
+    "envKeys": 0,
+    "envKeysWithConsumer": 0,
+    "countsInProse": 0,
+    "countPairs": 0,
+    "stagesWithPlan": 0,
+    "routes": 0,
+    "migrations": 0,
+    "packageScripts": 0,
+    "layeredFiles": 0
+  }
+}

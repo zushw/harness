@@ -1,0 +1,15 @@
+{
+  "_readMe": [
+    "Merged into tools/harness.config.json when the nestjs-sequelize pack is installed. Arrays",
+    "replace; objects merge. Adjust the prefixes, the migrations root and the floors to the project."
+  ],
+  "extensions": ["tools/docs-check.ext.nestjs.mjs"],
+  "packageManager": "yarn",
+  "paths": { "sourceRoots": ["src"], "testRoots": ["tests"] },
+  "tests": {
+    "filePatterns": ["tests/**/*.spec.ts"],
+    "runner": { "command": "npx jest --silent --json --outputFile={out}", "format": "jest-json" }
+  },
+  "nestjs": { "routePrefixes": ["/core", "/health"], "migrationsRoot": "sequelize" },
+  "floors": { "routes": 0, "migrations": 0, "packageScripts": 0, "testFiles": 0 }
+}

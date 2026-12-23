@@ -1,0 +1,20 @@
+name: harness self-check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  self-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # No install step on purpose: everything here is plain Node.
+      - name: The harness on itself — gate, hooks, skills, install smoke (core and pack)
+        run: node scripts/self-check.mjs

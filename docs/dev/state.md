@@ -1,0 +1,79 @@
+# State — updated on 2026-12-22
+
+> **Rule of this file: state is REPLACED, never appended** — there is no "before, on…" here. What
+> happened lives in the `git log`.
+
+## In flight
+
+**Version 0.1.0, with code verification.** The seven rules, the eleven skills (each with an
+`effort`), three subagents (`reviewer`, `mapper`, `stage-runner`), eight hooks — four of them
+verifying code: after an edit, on a weakened test, on a new dependency, and the stop gate before a
+turn that changed the repository ends — the documentation gate, the token measure, the boilerplate
+seeds and templates, the stack packs, and the runbooks. `node scripts/self-check.mjs` runs the gate,
+the hooks test, the skills validation, and an install into a throwaway repository — core, and with
+each pack.
+
+**The guards read commands, for Bash and PowerShell.** `tools/shell-words.mjs` splits a line into
+what it would execute; the publishing guard, the dependency guard and the test clock use it. It is
+not a shell: a command held in a variable, a PowerShell alias or a script file is not seen, and the
+repository has no server-side branch protection behind it. The net under it is a git `pre-push`
+hook (`.githooks/`), which reads the refs being sent and is turned on per clone.
+
+**Exercised on this repository, not yet in a destination:** the stop gate ran on the session that
+built it — it caught a false positive in its own marker check and asked for a test rerun after a
+failed command — but no project with a real suite has installed it. The first one that does is
+where `verification.afterEdit` and `verification.stop.commands` (coverage of the diff, mutation) get
+their first real values.
+
+**Sessions are measured.** The gates write their verdicts to `.harness/runs.jsonl` and
+`node tools/report.mjs` joins them with the transcripts: cost by role at list price
+(`tools/prices.json`, dated), working time, how ends of turn went, fixes on recent work. Not
+measured: whether a result was right.
+
+**A Stage goes whole to one subagent:** the `task-routing` skill sends a planned Stage that reads
+and prints much more than the conversation will reuse to one `stage-runner`, which commits each task
+and returns a short report; the `reviewer` reads its diff, and everything else stays in the main
+conversation. Tried once in a throwaway project, never on a real Stage: the main conversation ended
+smaller, and with the reviewer the total cost was higher than doing it all there with no review. One
+run does not settle the cost.
+
+**The stop gate asks a session about its own changes.** It keeps the list of what the session edited
+and what its shell commands wrote, and a failing test or check holds the turn twice.
+
+**The core knows no language; a stack pack adds it.** The hooks load `tools/stacks/*.mjs`; the
+`javascript`, `python` and `java` packs are chosen at install. The suite gate reads Jest's JSON or
+JUnit XML, and an edit to a dependency manifest is asked about with or without a pack. The core
+still carries default patterns of several ecosystems for test commands and test weakening, as a
+fallback. No pack yet for other languages, and the `java` pack does not read a Gradle manifest by
+name.
+
+**The sweeps stay in their own tree.** A directory with its own `.git` — another session's worktree,
+a clone — is not entered by the documentation gate, the suite gate's report walk or the skills
+validation.
+
+**Still open on the gates:** what another session writes while a command of this one runs is counted
+as this one's; a test piped into another command hides its failure.
+
+**Next: be as good for a project starting from nothing as for one already running.** Today the
+install runbook assumes a repository that already has code, a stack and a history. A project on day
+zero receives seeds it cannot fill and a gate that sleeps through nearly every check. Closing that
+is the open work.
+
+**Not decided yet, on purpose:** how a project installs this — a script, a package, or a copy by
+hand. The contract is `harness.manifest.json`, and `scripts/install-smoke.mjs` proves it is
+executable; choosing the mechanism needs its own research and is a task of its own.
+
+## Waiting for a human decision
+
+The licence, and publishing the repository (`project.repository` in `tools/harness.config.json`).
+
+## Uncorrected findings
+
+A file listed by itself in an area of `tools/docs-check.map.json` is reported as belonging to no
+area.
+
+## Pointers
+
+- why each mechanism exists: [`../design/failure-classes.md`](../design/failure-classes.md)
+- the lessons of this repository: [`lessons-learned.md`](lessons-learned.md)
+- installing into a project: [`../../RUNBOOK-INIT-PROJECT.md`](../../RUNBOOK-INIT-PROJECT.md)

@@ -1,0 +1,15 @@
+{
+  "_readMe": [
+    "Merged into tools/harness.config.json when the javascript pack is installed. tests.filePatterns",
+    "of several packs are JOINED with each other; every other array replaces. A project with a second",
+    "stack keeps one tests.runner: choose it. Vitest: the same report with",
+    "'npx vitest run --reporter=json --outputFile={out}'."
+  ],
+  "tests": {
+    "filePatterns": [
+      "**/*.spec.ts", "**/*.spec.tsx", "**/*.spec.js", "**/*.spec.jsx",
+      "**/*.test.ts", "**/*.test.tsx", "**/*.test.js", "**/*.test.jsx", "**/*.test.mjs"
+    ],
+    "runner": { "command": "npx jest --silent --json --outputFile={out}", "format": "jest-json" }
+  }
+}

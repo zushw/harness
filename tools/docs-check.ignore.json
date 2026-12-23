@@ -1,0 +1,27 @@
+{
+  "_readMe": [
+    "Declared exceptions of docs-check for THIS repository. Shape and rules: see",
+    "boilerplate/tools/docs-check.ignore.json. Each entry names one line through `containing`, so it",
+    "excuses that line and not every marker the file will ever hold."
+  ],
+  "dated-marker": [
+    {
+      "pattern": "docs/dev/lessons-learned.md",
+      "containing": "A word list used as a predicate matched its own negation",
+      "reason": "Lesson L5 is history: it QUOTES the status words a gate misread (\"blocked, ticket closed\") as the example of the defect. Nothing in the row is pending; the date is when the lesson was learned.",
+      "leavesWhen": "the row is rewritten without quoting the marker vocabulary, or the dated-marker check learns to skip the lessons table"
+    },
+    {
+      "pattern": "docs/dev/lessons-learned.md",
+      "containing": "A word list patched with a second word list",
+      "reason": "Lesson L7 is history: it quotes the negations a word list missed (\"isn't done yet\", \"cannot be done until Stage 4\") as the example of the defect. Nothing in the row is pending.",
+      "leavesWhen": "the row is rewritten without quoting the marker vocabulary, or the dated-marker check learns to skip the lessons table"
+    },
+    {
+      "pattern": "boilerplate/docs/roadmap.md",
+      "containing": "merged, and no longer blocked",
+      "reason": "The seed roadmap's comment explains the status vocabulary roadmap-vs-plan reads, with a dated example of a DONE cell. It is an example, not a pending item.",
+      "leavesWhen": "the example in the comment stops carrying both a date and a marker word"
+    }
+  ]
+}

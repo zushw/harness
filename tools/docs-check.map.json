@@ -1,0 +1,24 @@
+{
+  "_readMe": [
+    "Code→document map of THIS repository (the harness running on itself). There is no code area",
+    "here for a document to age against: everything is law or design, so every document is declared",
+    "in outsideFreshness with its type and reason. Destinations receive",
+    "boilerplate/tools/docs-check.map.json instead, whose _readMe explains every section."
+  ],
+  "areas": {},
+  "knownDebt": {},
+  "neverVerified": {},
+  "outsideFreshness": {
+    ".claude/": { "type": "harness-law", "reason": "the canonical rules and skills; copied as they are into destinations, pruned by hand under writing-for-agents" },
+    "boilerplate/": { "type": "seed", "reason": "seeds and templates copied once into destinations; they carry placeholders and skeletons, not facts that age with code" },
+    "stacks/": { "type": "pack", "reason": "stack knowledge, off by default; ages with the stack, not with code in this repository" },
+    "docs/design/": { "type": "design", "reason": "the failure classes; updated when the harness changes shape, by whoever changes it" },
+    "docs/dev/": { "type": "process", "reason": "this repository's own process files; state.md is checked by board-fresh" },
+    "CLAUDE.md": { "type": "contract", "reason": "this repository's own entry file" },
+    "README.md": { "type": "reference", "reason": "what the harness is and how the pieces fit; every claim points at a file" },
+    "RUNBOOK-INIT-PROJECT.md": { "type": "procedure", "reason": "the install procedure; it ages with harness.manifest.json and the config keys, not with code, and scripts/runbook-check.mjs runs its copy commands and requires every file the manifest names" },
+    "RUNBOOK-NEW-PROJECT.md": { "type": "procedure", "reason": "the day-zero path, from an idea to a first Stage; it ages with the other two runbooks and with the optional scaffold it points at" },
+    "RUNBOOK-ADOPT-EXISTING.md": { "type": "procedure", "reason": "the procedure for a repository that already has documents; it ages with the seeds under boilerplate/docs/, which it maps existing files onto" }
+  },
+  "knownDeadCitations": {}
+}

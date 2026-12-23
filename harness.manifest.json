@@ -1,0 +1,164 @@
+{
+  "_readMe": [
+    "The install contract. It says what goes where when this harness is installed into a project,",
+    "which files are law (copied as they are, updated when the harness updates) and which are",
+    "scaffold (seeded once, then owned by the project), and every parameter a project fills in.",
+    "",
+    "No installer ships yet, on purpose. Whatever installs this later — a script, a package, a copy",
+    "by hand following RUNBOOK-INIT-PROJECT.md — consumes THIS file, so the contract lives here",
+    "and not in the installer.",
+    "",
+    "Paths are relative to this repository (source) and to the destination project (target)."
+  ],
+  "name": "harness",
+  "version": "0.1.0",
+  "runtime": { "node": ">=20", "git": "any", "gh": "optional — the merge guard and the hooks test ask GitHub for a pull request's base branch" },
+
+  "core": {
+    "law": {
+      "_readMe": "Copied as they are. When the harness updates, these are the files that update.",
+      "copy": [
+        { "from": ".claude/rules/", "to": ".claude/rules/" },
+        { "from": ".claude/skills/", "to": ".claude/skills/" },
+        { "from": ".claude/agents/", "to": ".claude/agents/" },
+        { "from": ".claude/settings.json", "to": ".claude/settings.json" },
+        { "from": "tools/docs-check.mjs", "to": "tools/docs-check.mjs" },
+        { "from": "tools/git-pre-push.mjs", "to": "tools/git-pre-push.mjs" },
+        { "from": ".githooks/", "to": ".githooks/" },
+        { "from": "tools/hook-guard-merge.mjs", "to": "tools/hook-guard-merge.mjs" },
+        { "from": "tools/hook-question.mjs", "to": "tools/hook-question.mjs" },
+        { "from": "tools/hook-rule-by-path.mjs", "to": "tools/hook-rule-by-path.mjs" },
+        { "from": "tools/session-start.mjs", "to": "tools/session-start.mjs" },
+        { "from": "tools/test-baseline.mjs", "to": "tools/test-baseline.mjs" },
+        { "from": "tools/hooks-test.mjs", "to": "tools/hooks-test.mjs" },
+        { "from": "tools/verify-common.mjs", "to": "tools/verify-common.mjs" },
+        { "from": "tools/shell-words.mjs", "to": "tools/shell-words.mjs" },
+        { "from": "tools/hook-after-tool.mjs", "to": "tools/hook-after-tool.mjs" },
+        { "from": "tools/hook-guard-tests.mjs", "to": "tools/hook-guard-tests.mjs" },
+        { "from": "tools/hook-guard-deps.mjs", "to": "tools/hook-guard-deps.mjs" },
+        { "from": "tools/hook-stop-gate.mjs", "to": "tools/hook-stop-gate.mjs" },
+        { "from": "tools/token-usage.mjs", "to": "tools/token-usage.mjs" },
+        { "from": "tools/transcripts.mjs", "to": "tools/transcripts.mjs" },
+        { "from": "tools/run-log.mjs", "to": "tools/run-log.mjs" },
+        { "from": "tools/report.mjs", "to": "tools/report.mjs" },
+        { "from": "tools/task.mjs", "to": "tools/task.mjs" },
+        { "from": "tools/prices.json", "to": "tools/prices.json" },
+        { "from": "boilerplate/templates/", "to": "templates/" },
+        { "from": "boilerplate/.github/workflows/docs-check.yml", "to": ".github/workflows/docs-check.yml" }
+      ]
+    },
+    "scaffold": {
+      "_readMe": "Seeded once if missing, then owned by the project. An update never touches these.",
+      "copy": [
+        { "from": "boilerplate/tools/docs-check.map.json", "to": "tools/docs-check.map.json" },
+        { "from": "boilerplate/tools/docs-check.ignore.json", "to": "tools/docs-check.ignore.json" },
+        { "from": "boilerplate/docs/", "to": "docs/" },
+        { "from": "boilerplate/vault/", "to": "vault/" }
+      ]
+    },
+    "render": {
+      "_readMe": [
+        "The files that carry `{{ placeholders }}`. Rendered once from the parameters below; the",
+        "project owns them afterwards, exactly like the scaffold — an update never re-renders them.",
+        "",
+        "Nothing under `law` is ever rendered: those files are copied byte for byte, which is why a",
+        "placeholder appearing in .claude/ or tools/*.mjs is a defect, and scripts/validate-skills.mjs",
+        "fails on one."
+      ],
+      "files": [
+        { "from": "boilerplate/CLAUDE.md.template", "to": "CLAUDE.md" },
+        { "from": "boilerplate/tools/harness.config.json", "to": "tools/harness.config.json" }
+      ]
+    },
+    "append": {
+      "_readMe": "Appended to an existing file if the lines are not already there.",
+      "files": [ { "from": "boilerplate/.gitignore.snippet", "to": ".gitignore" } ]
+    }
+  },
+
+  "optional": {
+    "_readMe": "Chosen at install, never copied by default. Each entry says what it is for and what it costs, because the wrong answer here is a cost with no return.",
+    "ports-and-adapters": {
+      "description": "The layered layout as folders and READMEs, in no language. Copy it, then declare `architecture.layers` in tools/harness.config.json so the gate holds the dependency rule.",
+      "whenToTake": "the system will outlive its first technology choice, or the business rules are worth testing with no database running",
+      "whenNotTo": "a script, a command-line tool, or a service that is one adapter — four layers there is a cost with no return",
+      "copy": [{ "from": "boilerplate/scaffold/ports-and-adapters/src/", "to": "src/" }],
+      "readme": "boilerplate/scaffold/ports-and-adapters/README.md",
+      "thenConfigure": "architecture.layers, and floors.layeredFiles once the code is really there"
+    }
+  },
+
+  "packs": {
+    "_readMe": "Stack knowledge. Off by default; chosen at install, one per language of the project. A pack may bring a module of tools/stacks/ (what the hooks cannot know without the language), rules, an audit addendum and a gate extension, and patches tools/harness.config.json. `requires` names packs installed before it. In a patch, tests.filePatterns are joined across packs and every other array replaces.",
+    "javascript": {
+      "description": "JavaScript and TypeScript: new dependencies checked on the npm registry, package.json read by name, test file patterns and the Jest report.",
+      "copy": [{ "from": "stacks/javascript/stack.mjs", "to": "tools/stacks/javascript.mjs" }],
+      "configPatch": "stacks/javascript/harness.config.patch.json",
+      "readme": "stacks/javascript/README.md"
+    },
+    "python": {
+      "description": "Python: new dependencies checked on PyPI, requirements files read by name, unittest, test file patterns and the pytest report.",
+      "copy": [{ "from": "stacks/python/stack.mjs", "to": "tools/stacks/python.mjs" }],
+      "configPatch": "stacks/python/harness.config.patch.json",
+      "readme": "stacks/python/README.md"
+    },
+    "java": {
+      "description": "Java or Kotlin with Maven or Gradle and JUnit: test commands, the test guard's JUnit cases, pom.xml dependencies checked on Maven Central, the suite gate over JUnit XML.",
+      "copy": [
+        { "from": "stacks/java/stack.mjs", "to": "tools/stacks/java.mjs" },
+        { "from": "stacks/java/rules/", "to": ".claude/rules/" }
+      ],
+      "configPatch": "stacks/java/harness.config.patch.json",
+      "readme": "stacks/java/README.md"
+    },
+    "nestjs-sequelize": {
+      "requires": ["javascript"],
+      "description": "NestJS 11 + Sequelize 6 + PostgreSQL + Jest. House style, test conventions, migrations, operational scripts, the audit addendum, and the gate extension that inventories controller routes and migrations.",
+      "copy": [
+        { "from": "stacks/nestjs-sequelize/rules/", "to": ".claude/rules/" },
+        { "from": "stacks/nestjs-sequelize/audit-addendum.md", "to": ".claude/skills/phase-4-audit/references/audit-addendum.md" },
+        { "from": "stacks/nestjs-sequelize/docs-check.ext.nestjs.mjs", "to": "tools/docs-check.ext.nestjs.mjs" }
+      ],
+      "configPatch": "stacks/nestjs-sequelize/harness.config.patch.json",
+      "readme": "stacks/nestjs-sequelize/README.md",
+      "references": [
+        {
+          "file": "stacks/nestjs-sequelize/service-map.example.md",
+          "why": "read, never copied: the shape of the service map the cross-service-impact skill asks a project to fill, with example columns and placeholder names"
+        }
+      ]
+    }
+  },
+
+  "parameters": {
+    "_readMe": "Filled at install time. The ones under `config` land in tools/harness.config.json and are read at RUNTIME by hooks and by the gate — which is why the rules and skills have no placeholders. The ones under `template` are rendered into CLAUDE.md once. Two names appear in both places, because the config file is rendered as well as read: `project.name` is the `{{ project_name }}` of both files, and `project.repository` is the config's `{{ owner/repository }}`.",
+    "config": {
+      "project.name": { "example": "my-api", "why": "printed by the session hook and the gate" },
+      "project.repository": { "example": "owner/my-api", "why": "cited-commit tells a hash of THIS repository from a hash of a sibling by this name" },
+      "branches.integration": { "default": "develop", "why": "where work branches are born and where pull requests point" },
+      "branches.release": { "default": "main", "why": "merging into it is publishing; the merge guard denies the agent this target" },
+      "branches.pushToReleaseDeploys": { "default": true, "why": "changes the wording of the guard and of git-and-delivery: when true there is nothing between a wrong commit and production" },
+      "packageManager": { "default": null, "example": "yarn | npm | pnpm", "why": "dead-identifier checks `<pm> <script>` citations against package.json; null disables that family" },
+      "tests.filePatterns": { "default": ["**/*.spec.ts", "**/*.test.ts"], "why": "test-file-exists and test-case-exists, and the rule-by-path hook for the testing rule" },
+      "tests.runner.command": { "default": "npx jest --silent --json --outputFile={out}", "why": "test-baseline runs it and reads the report; the jest JSON and JUnit XML formats are implemented" },
+      "verification.afterEdit": { "default": [], "example": [{ "files": ["src/**/*.ts"], "command": "npx eslint {file}" }], "why": "the fast check of one file, run right after the agent edits it; a failure goes back to the agent in the same breath" },
+      "verification.stop.commands": { "default": [], "example": [{ "name": "diff coverage", "command": "npx jest --coverage --changedSince=origin/develop" }], "why": "what the stop gate runs before a turn that changed the repository can end — coverage of the diff, mutation on the changed files, the project type check" },
+      "siblingRepos": { "default": [],"example": ["owner/web", "owner/mobile-app"], "why": "hashes cited under a heading that names one of these are theirs, not dead" },
+      "externalPaths": { "default": [".temp/"], "why": "external-pointer: paths a versioned document must not route anyone to (gitignored, machine-local)" },
+      "boundedContexts": { "default": ["shared", "transversal"], "why": "adr-context requires every ADR to name one" },
+      "floors": { "default": "see boilerplate/tools/harness.config.json", "why": "a sweep that finds nothing passes green; each floor is the minimum inventory below which the gate refuses to call itself green. 0 disables a floor" }
+    },
+    "template": {
+      "project_name": { "why": "the title of CLAUDE.md" },
+      "one_liner": { "why": "what the system is, in one sentence" },
+      "docs_language": { "default": "English", "why": "the language of process documents, business rules, skills and plans in the destination; code, schema, routes and commits are English regardless" },
+      "stack_and_commands": { "why": "the table of gates: typecheck, lint, full suite, one file, run, local db, migration. The runbook says what each row must carry" },
+      "architecture_facts": { "why": "the project's own §5: measured claims with the command beside each, and every 'nothing mechanical enforces this' said out loud" }
+    }
+  },
+
+  "selfHosting": {
+    "_readMe": "This repository runs its own harness on itself. Its own runtime config is tools/harness.config.json at the root; destinations receive boilerplate/tools/harness.config.json instead.",
+    "check": "node scripts/self-check.mjs"
+  }
+}

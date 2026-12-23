@@ -1,0 +1,13 @@
+# This repository's own noise. The .gitignore snippet that destinations receive is
+# boilerplate/.gitignore.snippet.
+node_modules/
+.temp/
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# per-machine and private Claude Code files; .claude/ itself IS versioned
+.claude/settings.local.json
+CLAUDE.local.md
