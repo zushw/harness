@@ -244,8 +244,8 @@ pass(hasTheFour, 'the question hook injects the four rules');
  * the second case would measure the cache instead of the match. And the state is
  * cleaned first — a test inheriting state from a previous run measures the previous run.
  *
- * The cases are written against the two scoped rules the harness ships: writing for
- * agents (`.claude/**`, `CLAUDE.md`) and testing (`**\/*.spec.*`, `**\/*.test.*`, …).
+ * A project adjusts the `paths:` of its rules to its own files, so the cases bring two rules of
+ * their own, in a scratch repository. One more runs here, on the entry file every project has.
  */
 const tmp = os.tmpdir();
 for (const f of fs.readdirSync(tmp)) {
@@ -260,11 +260,19 @@ const ruleCases = [
   ['nothing', 'node tools/docs-check.mjs', 'a gate command on a path no scoped rule covers'],
 ];
 
+const R = fs.mkdtempSync(path.join(tmp, 'hooks-rules-'));
+execFileSync('git', ['init', '-q', R]);
+fs.mkdirSync(path.join(R, '.claude/rules'), { recursive: true });
+fs.writeFileSync(path.join(R, '.claude/rules/testing.md'), '---\npaths:\n  - "**/*.spec.*"\n  - "**/tests/**"\n---\n\n# Tests\n');
+fs.writeFileSync(path.join(R, '.claude/rules/writing.md'), '---\npaths:\n  - ".claude/**"\n  - "CLAUDE.md"\n---\n\n# Writing\n');
+const RULE_HOOK = path.join(ROOT, 'tools/hook-rule-by-path.mjs');
+
 let i = 0;
 for (const [expected, cmd, why] of ruleCases) {
   let out = '';
   try {
-    out = execFileSync('node', ['tools/hook-rule-by-path.mjs'], {
+    out = execFileSync('node', [RULE_HOOK], {
+      cwd: R,
       input: JSON.stringify({ session_id: `hooktest-${process.pid}-` + i++, tool_name: 'Bash', tool_input: { command: cmd } }),
       encoding: 'utf8',
     });
@@ -282,13 +290,19 @@ const dedupInput = JSON.stringify({
 });
 const runDedup = () => {
   try {
-    return execFileSync('node', ['tools/hook-rule-by-path.mjs'], { input: dedupInput, encoding: 'utf8' });
+    return execFileSync('node', [RULE_HOOK], { cwd: R, input: dedupInput, encoding: 'utf8' });
   } catch (e) {
     return e.stdout ?? '';
   }
 };
 const once = runDedup().includes('additionalContext') && !runDedup().includes('additionalContext');
 pass(once, 'the same rule is not injected twice in the same session');
+fs.rmSync(R, { recursive: true, force: true });
+const here = spawnSync('node', [RULE_HOOK], {
+  input: JSON.stringify({ session_id: `hooktest-${process.pid}-here`, tool_name: 'Bash', tool_input: { command: 'cat CLAUDE.md' } }),
+  encoding: 'utf8',
+}).stdout;
+pass(here.includes('additionalContext'), "[injects] this repository's own rule for the entry file");
 
 /**
  * The verification hooks — the guard on test files, the guard on new dependencies, the after-edit
