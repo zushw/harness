@@ -41,10 +41,15 @@ async function lookupModule(name) {
   const { proxy, noProxy } = goEnv();
   if (isPrivate(name, noProxy)) return { unknown: 'GOPRIVATE or GONOPROXY keeps its name off the public proxy' };
   if (!proxy.includes(PROXY)) return { unknown: 'GOPROXY does not use the public proxy' };
-  // the proxy spells an upper-case letter as `!` and the lower-case one
-  const base = `${PROXY}/${name.replace(/[A-Z]/g, (c) => `!${c.toLowerCase()}`)}/@v`;
   const get = (url) => fetch(url, { signal: AbortSignal.timeout(6000) });
-  const res = await get(`${base}/list`);
+  // a command may name a package inside a module: like `go get`, try each leading part of the path
+  let base;
+  let res;
+  for (let parts = name.split('/'); parts.length && (!res || res.status === 404 || res.status === 410); parts.pop()) {
+    // the proxy spells an upper-case letter as `!` and the lower-case one
+    base = `${PROXY}/${parts.join('/').replace(/[A-Z]/g, (c) => `!${c.toLowerCase()}`)}/@v`;
+    res = await get(`${base}/list`);
+  }
   if (res.status === 404 || res.status === 410) return { exists: false };
   if (!res.ok) return { unknown: `the proxy answered ${res.status}` };
   const first = (await res.text()).split('\n').filter(Boolean).sort(byVersion)[0];

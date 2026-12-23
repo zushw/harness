@@ -20,8 +20,10 @@ does: try yours on a badly formatted file first.
 
 A module that `GOPRIVATE` or `GONOPROXY` covers is never looked up, and neither is any when `GOPROXY`
 leaves the public proxy out. The age of a module is the commit date of its lowest version
-(https://go.dev/ref/mod#goproxy-protocol), which its
-author can set.
+(https://go.dev/ref/mod#goproxy-protocol), which its author can set.
+
+A `go get` is looked up too. It may name a package inside a module, so each leading part of the path is
+tried, and the answer is about the module found.
 
 Not covered: `go.work` is not read; a `.go` file at the root of the repository belongs to no source
-folder; a module named in a `go get` command is asked about without being looked up.
+folder.

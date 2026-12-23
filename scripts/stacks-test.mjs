@@ -201,6 +201,12 @@ function scratch(dir, ...packs) {
     pass(/y\.io\/fork: /.test(swapped) && !/x\.io/.test(swapped), '[go, ask] what a replace brings in is a new name', swapped);
     pass(!asked('require x.io/one v1.2.0\n\nreplace x.io/one => ../one\n'), '[go, pass] a version bump, and a replace by a local folder');
 
+    const got = (command) => hook('hook-guard-deps.mjs', 'Bash', { command });
+    const named = got('go get -u -tags integration x.io/one@v1.2.0 git.sr.ht/~who/two/...');
+    pass(/x\.io\/one: /.test(named) && /git\.sr\.ht\/~who\/two: /.test(named) && !/integration/.test(named), '[go, ask] go get asks about each module, with no version', named);
+    for (const cmd of ['go get x.io/one@none', 'go get go@1.27.5 toolchain@go1.27.5', 'go get -u ./...', 'go get -modfile tools.mod'])
+      pass(!got(cmd), `[go, pass] ${cmd}`, got(cmd));
+
     const go = (await import('../stacks/go/stack.mjs')).default;
     const read = go.manifests?.[0].read(mod('require x.io/one v1.0.0\nreplace x.io/one => ../one\n'));
     pass(['x.io/one', 'github.com/acme/lib', 'worklocal/lib'].every((n) => read?.elsewhere(n)), '[go] a replaced, a sibling or a hostless module may rightly not be public');
@@ -210,7 +216,7 @@ function scratch(dir, ...packs) {
     const urls = [];
     globalThis.fetch = async (url) => {
       urls.push(url);
-      if (url.includes('nope')) return new Response(null, { status: 404 });
+      if (/nope|\/x\.io\/@v/.test(url)) return new Response(null, { status: 404 });
       if (url.endsWith('.info')) return Response.json({ Time: '2014-07-17T22:42:52Z' });
       return new Response(url.includes('untagged') ? '' : 'v0.10.0\nv0.2.0\nv0.2.1-rc.1\n');
     };
@@ -221,6 +227,11 @@ function scratch(dir, ...packs) {
     const untagged = await lookup('go', 'x.io/untagged', [go]);
     pass(untagged.exists === true && !untagged.created, '[go] a module with no release exists, with no age');
     pass((await lookup('go', 'x.io/nope', [go])).exists === false, '[go] a name the proxy does not have');
+    const inside = await lookup('go', 'x.io/tools/nope/nope', [go]);
+    pass(inside.exists === true && /^2014/.test(inside.created), '[go] a package inside a module is found by its module', JSON.stringify(inside));
+    const { bareName, parseInstalls } = await import('../tools/hook-guard-deps.mjs');
+    const asCommand = parseInstalls('go get x.io/nope@latest')[0];
+    pass((await lookup(asCommand.ecosystem, bareName(asCommand.ecosystem, asCommand.names[0]), [go])).exists === false, '[go] a name invented in a go get is not on the proxy');
     urls.length = 0;
     const kept = [];
     for (const name of ['git.corp.example/team/lib', 'github.com/acme/secret/v2']) kept.push(await lookup('go', name, [go]));
