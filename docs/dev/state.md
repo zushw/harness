@@ -5,7 +5,7 @@
 
 ## In flight
 
-**Version 0.1.0, with code verification.** The seven rules, the eleven skills (each with an
+**Version 0.1.0, with code verification.** The seven rules, the thirteen skills (each with an
 `effort`), three subagents (`reviewer`, `mapper`, `stage-runner`), eight hooks — four of them
 verifying code: after an edit, on a weakened test, on a new dependency, and the stop gate before a
 turn that changed the repository ends — the documentation gate, the token measure, the boilerplate
