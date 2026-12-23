@@ -1,4 +1,4 @@
-# State — updated on 2026-12-22
+# State — updated on 2026-12-23
 
 > **Rule of this file: state is REPLACED, never appended** — there is no "before, on…" here. What
 > happened lives in the `git log`.
@@ -65,7 +65,7 @@ executable; choosing the mechanism needs its own research and is a task of its o
 
 ## Waiting for a human decision
 
-Publishing the repository (`project.repository` in `tools/harness.config.json`).
+None. The repository is public: `zushw/harness`.
 
 ## Uncorrected findings
 
