@@ -154,6 +154,7 @@ that depend on the kind of project.
 | JavaScript, TypeScript | `javascript` | |
 | Python | `python` | |
 | Java, Kotlin (Maven or Gradle) | `java` | |
+| Go | `go` | |
 | NestJS + Sequelize | `nestjs-sequelize` | `javascript` |
 
 For each language pack, copy its module and its rules, when it has any, then merge its
@@ -163,8 +164,15 @@ packs are joined, every other array replaces, objects merge. With two languages,
 
 ```bash
 mkdir -p tools/stacks
-cp "$H/stacks/java/stack.mjs" tools/stacks/java.mjs        # the same for javascript and python
-cp "$H/stacks/java/rules/"*.md .claude/rules/
+cp "$H/stacks/java/stack.mjs" tools/stacks/java.mjs        # the same for go, javascript and python
+cp "$H/stacks/java/rules/"*.md .claude/rules/              # java and go have rules
+```
+
+The Go pack also brings the program that writes the suite report. Its `README.md` has two checks to
+add by hand, and the source folders in its patch are the usual ones, not necessarily yours:
+
+```bash
+cp "$H/stacks/go/go-junit.mjs" tools/
 ```
 
 The NestJS pack, on top of `javascript`:
