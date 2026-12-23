@@ -5,6 +5,9 @@
 
 ## In flight
 
+**The Go pack is on the pushed branch `feat/go-pack`,** with the lookup of a `go get` and a hooks test
+that a project's own testing paths no longer break. It waits for a pull request into `main`.
+
 **Version 0.1.0, with code verification.** The seven rules, the thirteen skills (each with an
 `effort`), three subagents (`reviewer`, `mapper`, `stage-runner`), eight hooks — four of them
 verifying code: after an edit, on a weakened test, on a new dependency, and the stop gate before a
