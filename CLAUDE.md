@@ -16,7 +16,7 @@ each lives:
 
 | Piece | Where | Copied to a destination |
 |---|---|---|
-| the seven rules, the eleven skills and the three subagents | `.claude/` | as they are (law) |
+| the seven rules, the thirteen skills and the three subagents | `.claude/` | as they are (law) |
 | the eight hooks (four of them verify code: after an edit, on a weakened test, on a new dependency, before a turn ends), the documentation gate, the suite gate, the hooks test, the token measure | `tools/*.mjs` | as they are (law) |
 | this repository's own runtime config | `tools/harness.config.json` | no — destinations get `boilerplate/tools/harness.config.json` |
 | the seeds: `CLAUDE.md.template`, the documentation architecture, the templates, the workflow | `boilerplate/` | once (scaffold) |

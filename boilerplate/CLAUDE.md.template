@@ -64,6 +64,8 @@ business rules, skills and plans in **{{ docs_language }}**.
 | 0.5 · Defect | **not a phase of every piece of work** — only when the report is "it is broken / slow". A red loop **before** any theory, and before the plan | skill `bug-diagnosis` |
 | 1 · Questions | material forks, grouped, with a recommendation | which and in what order: skill `interview-in-rounds` · how to word: skill `explain-to-the-human` |
 | 2 · Plan | tier, acceptance criteria, pre-flight, atomic tasks, docs to touch | skill `stage-plan` |
+| 2.5 · Screens | only when a screen is to be built or redesigned: two to three prototypes, and the human picks one | skill `screen-prototypes` |
+| Any · Diagrams | a flow, an architecture or a sequence that has to be drawn | skill `draw-diagrams` |
 | 3 · Execution | strict scope, one commit per task, labelled deviations | `.claude/rules/git-and-delivery.md` |
 | 3 · Who writes the code | a Stage heavy in reading and output goes whole to one subagent, the rest stays in the conversation | skill `task-routing` |
 | 4 · Audit | criteria and risks in writing + clean-context pass where it applies + disposition | skill `phase-4-audit` |

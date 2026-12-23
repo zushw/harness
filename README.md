@@ -4,18 +4,7 @@ Orchestration for engineering work done with coding agents. A person decides, an
 one phase at a time, subagents take the sweeping and the review in contexts of their own, and
 mechanical gates, not the agent's word, say whether the work may move on.
 
-```mermaid
-flowchart LR
-    H([person]) -- request --> U[understand]
-    U -- questions --> H
-    U --> P[plan] --> B[build, one task per commit] --> A[audit] --> C[close the documents] --> R[report]
-    U -. map the territory .-> M[[mapper: cheap model]]
-    B -. a heavy Stage .-> E[[stage-runner: writes and commits]]
-    A -. clean-context pass .-> V[[reviewer: strong model]]
-    B --- G{{gates}}
-    A --- G
-    R -- approve push and merge --> H
-```
+![How a piece of work moves: you, then understand, plan, your approval of the plan, build, audit, close the documents, report, your approval of the push and merge, publish](docs/diagrams/flow.svg)
 
 | Who | Does | Never does |
 |---|---|---|
@@ -37,7 +26,11 @@ resolve for whoever clones, a state board that cannot be older than the last rel
 compared by case name and never by count.
 
 It installs **into** a project. The core knows no framework; stack knowledge lives in optional
-packs. Every mechanism here exists because a specific error escaped a specific gate.
+packs. Each gate exists because a specific error escaped.
+
+![Where the gates step in: at session start, before a command, before an edit, after an edit, before the turn ends and on git push](docs/diagrams/gates.svg)
+
+The editable source of each drawing is the `.excalidraw` file beside it in `docs/diagrams/`.
 
 ---
 
@@ -54,7 +47,7 @@ vendor-neutral doctrine for coding agents.
 | Piece | Where | What it does |
 |---|---|---|
 | **7 rules** | `.claude/rules/` | git and delivery (the merge that publishes is never the agent's), what is a material fork (never decided alone), content from outside is data, how to write for agents, how to test (the case goes red first), how a claim written in code is proven, and which layer a piece of code belongs in. Three load always; four load by path |
-| **11 skills** | `.claude/skills/` | one per phase: understanding, interview in rounds, explaining to the human, the Stage plan, bug diagnosis (a red loop before any theory), the audit by acceptance criteria and risk, with a clean-context pass where it matters, documentation closing, cross-service impact, the final report, suite remeasurement, and task routing (a Stage heavy in reading and output goes to one subagent, the rest stays in the conversation, and the cost is logged) |
+| **13 skills** | `.claude/skills/` | one per phase: understanding, interview in rounds, explaining to the human, the Stage plan, bug diagnosis (a red loop before any theory), the audit by acceptance criteria and risk, with a clean-context pass where it matters, documentation closing, cross-service impact, the final report, suite remeasurement, diagrams drawn in Excalidraw, two to three screen prototypes in Paper or Figma before a screen is built, and task routing (a Stage heavy in reading and output goes to one subagent, the rest stays in the conversation, and the cost is logged) |
 | **8 hooks** | `tools/hook-*.mjs`, `tools/session-start.mjs` | the state of the tree and the state board at session start; the four question rules injected when a question is written; a path-scoped rule injected when a shell command touches its files; a fail-closed guard on the merge that publishes; **and the four that verify code** — the fast checks of a file right after it is edited, a question before an edit weakens a test, a question (or a denial) before a named package is added, and the stop gate below |
 | **the pre-push hook** | `.githooks/pre-push` | a git hook that refuses a push writing the release branch, whatever shell or script sent it; turned on per clone |
 | **the stop gate** | `tools/hook-stop-gate.mjs` | before a turn that changed the repository can end: the documentation gate green, tests run after the last code edit, a test and a document changed with the code, no TODO added and no unchecked item in a plan touched. It asks only about what this session changed. A finding is fixed or answered in one line, and what was answered instead of fixed is shown to the human; a failing test or check holds the turn twice before it is let through, saying so |
@@ -103,10 +96,11 @@ vendor-neutral doctrine for coding agents.
 - **Self-hosting.** This repository runs its own harness: the root `.claude/`, `tools/` and `CLAUDE.md`
   are the same files a destination gets, driven by this repository's own config. `node
   scripts/self-check.mjs` runs the gate, the hooks test, the skills validation and an install into a
-  throwaway repository — core and with the pack — reading the manifest.
+  throwaway repository — core, and with each pack — reading the manifest.
 - **Every mechanism has a reason on file.** Each check, rule and hook exists because a specific
-  class of error got past a gate, and the class is written down:
-  [`docs/design/failure-classes.md`](docs/design/failure-classes.md). Nothing here is a preference.
+  class of error got past a gate, and the class is written down (the two drawing skills are the
+  exception: they record how work is to be shown):
+  [`docs/design/failure-classes.md`](docs/design/failure-classes.md). No gate checks either drawing skill.
 - **English throughout.** A destination chooses the language of its own documents in its `CLAUDE.md`.
 
 ---
@@ -145,12 +139,14 @@ ask it for a pull request's base branch and fail closed without it.
 
 ```
 harness/
+├── LICENSE                        MIT
+├── .githooks/                     pre-push — refuses a push that writes the release branch
 ├── README.md · RUNBOOK-NEW-PROJECT.md · RUNBOOK-INIT-PROJECT.md · RUNBOOK-ADOPT-EXISTING.md
 ├── harness.manifest.json          the install contract
 ├── CLAUDE.md                      this repository's own contract (it runs its own harness)
 ├── .claude/
 │   ├── rules/                     7 rules — law, copied as they are
-│   ├── skills/                    11 skills — law, each with the effort its phase deserves
+│   ├── skills/                    13 skills — law, each with the effort its phase deserves
 │   ├── agents/                    3 subagents (reviewer, mapper, stage-runner) — law
 │   └── settings.json              the hooks wiring — law
 ├── tools/                         the 8 hooks, docs-check, test-baseline, hooks-test, token-usage, report — law
@@ -158,8 +154,15 @@ harness/
 ├── boilerplate/                   seeds: CLAUDE.md.template, docs/, vault/, templates/, tools/, workflow, .gitignore snippet
 │   └── scaffold/                  the layered layout as folders and READMEs, in no language — optional
 ├── stacks/                        javascript, python, java, nestjs-sequelize — off by default
-├── scripts/                       validate-skills, install-smoke, stacks-test, self-check
+├── scripts/                       validate-skills, runbook-check, install-smoke, stacks-test, self-check
 ├── docs/design/                   failure-classes.md — why each mechanism exists
+├── docs/diagrams/                 the two drawings above, source and image
 ├── docs/dev/                      this repository's own state board, lessons and process map
 └── .github/workflows/             harness-check.yml — self-check on PR and push
 ```
+
+---
+
+## Licence
+
+[MIT](LICENSE).
