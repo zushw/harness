@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 970 700" width="970" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#1e1e1e" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="40" font-size="26" text-anchor="start">Where the gates step in by themselves</text>
+<rect x="40" y="90" width="260" height="76" rx="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/><text x="170" y="134" font-size="17">Session starts</text>
+<line x1="300" y1="128" x2="370" y2="128" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="370" y="90" width="560" height="76" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2"/><text x="650" y="134" font-size="17">Prints the state of the tree and the project board</text>
+<rect x="40" y="190" width="260" height="76" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/><text x="170" y="234" font-size="17">Before a command</text>
+<line x1="300" y1="228" x2="370" y2="228" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="370" y="190" width="560" height="76" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2"/><text x="650" y="223.5" font-size="17">Denies publishing to the release branch, asks about a new</text><text x="650" y="244.5" font-size="17">dependency, loads the rule of the files touched</text>
+<rect x="40" y="290" width="260" height="76" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/><text x="170" y="334" font-size="17">Before an edit</text>
+<line x1="300" y1="328" x2="370" y2="328" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="370" y="290" width="560" height="76" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2"/><text x="650" y="334" font-size="17">Asks when an edit weakens a test or adds a dependency</text>
+<rect x="40" y="390" width="260" height="76" rx="12" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2"/><text x="170" y="434" font-size="17">After an edit</text>
+<line x1="300" y1="428" x2="370" y2="428" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="370" y="390" width="560" height="76" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2"/><text x="650" y="434" font-size="17">Runs the fast checks of that file</text>
+<rect x="40" y="490" width="260" height="76" rx="12" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/><text x="170" y="534" font-size="17">Before the turn ends</text>
+<line x1="300" y1="528" x2="370" y2="528" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="370" y="490" width="560" height="76" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2"/><text x="650" y="523.5" font-size="17">Asks for tests run after the last code edit</text><text x="650" y="544.5" font-size="17">and for documents that still hold</text>
+<rect x="40" y="590" width="260" height="76" rx="12" fill="#ffc9c9" stroke="#1e1e1e" stroke-width="2"/><text x="170" y="634" font-size="17">On git push</text>
+<line x1="300" y1="628" x2="370" y2="628" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="370" y="590" width="560" height="76" rx="12" fill="#ffffff" stroke="#1e1e1e" stroke-width="2"/><text x="650" y="623.5" font-size="17">The pre-push hook refuses to write the release branch</text><text x="650" y="644.5" font-size="17">(turned on per clone; --no-verify is the person’s door)</text>
+</svg>

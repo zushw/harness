@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" width="1200" height="570" font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#1e1e1e" text-anchor="middle">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="40" y="40" font-size="26" text-anchor="start">How a piece of work moves through the harness</text>
+<rect x="40" y="120" width="140" height="70" rx="12" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="2"/><text x="110" y="161" font-size="17">You</text>
+<rect x="230" y="120" width="140" height="70" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/><text x="300" y="161" font-size="17">1. Understand</text>
+<rect x="420" y="120" width="140" height="70" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/><text x="490" y="161" font-size="17">2. Plan</text>
+<rect x="610" y="120" width="140" height="70" rx="12" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/><text x="680" y="150.5" font-size="17">You approve</text><text x="680" y="171.5" font-size="17">the plan</text>
+<rect x="800" y="120" width="140" height="70" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/><text x="870" y="161" font-size="17">3. Build</text>
+<rect x="990" y="120" width="140" height="70" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/><text x="1060" y="161" font-size="17">4. Audit</text>
+<line x1="180" y1="155" x2="230" y2="155" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="370" y1="155" x2="420" y2="155" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="560" y1="155" x2="610" y2="155" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="750" y1="155" x2="800" y2="155" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="940" y1="155" x2="990" y2="155" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="215" y="270" width="170" height="70" rx="12" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2"/><text x="300" y="300.5" font-size="17">mapper</text><text x="300" y="321.5" font-size="17">finds the files</text>
+<rect x="775" y="270" width="185" height="70" rx="12" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2"/><text x="867.5" y="300.5" font-size="17">stage-runner</text><text x="867.5" y="321.5" font-size="17">a heavy Stage</text>
+<rect x="1030" y="270" width="150" height="70" rx="12" fill="#c3fae8" stroke="#1e1e1e" stroke-width="2"/><text x="1105" y="300.5" font-size="17">reviewer</text><text x="1105" y="321.5" font-size="17">clean context</text>
+<line x1="300" y1="190" x2="300" y2="270" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<line x1="870" y1="190" x2="870" y2="270" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<line x1="1105" y1="190" x2="1105" y2="270" stroke="#1e1e1e" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#a)"/>
+<line x1="1000" y1="190" x2="1000" y2="420" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<rect x="900" y="420" width="170" height="70" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/><text x="985" y="450.5" font-size="17">5. Close the</text><text x="985" y="471.5" font-size="17">documents</text>
+<rect x="660" y="420" width="170" height="70" rx="12" fill="#d0bfff" stroke="#1e1e1e" stroke-width="2"/><text x="745" y="461" font-size="17">6. Report</text>
+<rect x="400" y="420" width="200" height="70" rx="12" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/><text x="500" y="450.5" font-size="17">You approve the</text><text x="500" y="471.5" font-size="17">push and merge</text>
+<rect x="170" y="420" width="160" height="70" rx="12" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="2"/><text x="250" y="461" font-size="17">Publish</text>
+<line x1="900" y1="455" x2="830" y2="455" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="660" y1="455" x2="600" y2="455" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<line x1="400" y1="455" x2="330" y2="455" stroke="#1e1e1e" stroke-width="2" marker-end="url(#a)"/>
+<text x="40" y="540" font-size="16" text-anchor="start">Dashed lines are subagents, each in a context of its own. A person also answers what the code cannot.</text>
+</svg>

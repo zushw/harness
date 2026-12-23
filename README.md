@@ -4,18 +4,7 @@ Orchestration for engineering work done with coding agents. A person decides, an
 one phase at a time, subagents take the sweeping and the review in contexts of their own, and
 mechanical gates, not the agent's word, say whether the work may move on.
 
-```mermaid
-flowchart LR
-    H([person]) -- request --> U[understand]
-    U -- questions --> H
-    U --> P[plan] --> B[build, one task per commit] --> A[audit] --> C[close the documents] --> R[report]
-    U -. map the territory .-> M[[mapper: cheap model]]
-    B -. a heavy Stage .-> E[[stage-runner: writes and commits]]
-    A -. clean-context pass .-> V[[reviewer: strong model]]
-    B --- G{{gates}}
-    A --- G
-    R -- approve push and merge --> H
-```
+![How a piece of work moves: you, then understand, plan, your approval of the plan, build, audit, close the documents, report, your approval of the push and merge, publish](docs/diagrams/flow.svg)
 
 | Who | Does | Never does |
 |---|---|---|
@@ -38,6 +27,10 @@ compared by case name and never by count.
 
 It installs **into** a project. The core knows no framework; stack knowledge lives in optional
 packs. Every mechanism here exists because a specific error escaped a specific gate.
+
+![Where the gates step in: at session start, before a command, before an edit, after an edit, before the turn ends and on git push](docs/diagrams/gates.svg)
+
+The editable source of each drawing is the `.excalidraw` file beside it in `docs/diagrams/`.
 
 ---
 
@@ -103,7 +96,7 @@ vendor-neutral doctrine for coding agents.
 - **Self-hosting.** This repository runs its own harness: the root `.claude/`, `tools/` and `CLAUDE.md`
   are the same files a destination gets, driven by this repository's own config. `node
   scripts/self-check.mjs` runs the gate, the hooks test, the skills validation and an install into a
-  throwaway repository — core and with the pack — reading the manifest.
+  throwaway repository — core, and with each pack — reading the manifest.
 - **Every mechanism has a reason on file.** Each check, rule and hook exists because a specific
   class of error got past a gate, and the class is written down:
   [`docs/design/failure-classes.md`](docs/design/failure-classes.md). Nothing here is a preference.
@@ -145,6 +138,8 @@ ask it for a pull request's base branch and fail closed without it.
 
 ```
 harness/
+├── LICENSE                        MIT
+├── .githooks/                     pre-push — refuses a push that writes the release branch
 ├── README.md · RUNBOOK-NEW-PROJECT.md · RUNBOOK-INIT-PROJECT.md · RUNBOOK-ADOPT-EXISTING.md
 ├── harness.manifest.json          the install contract
 ├── CLAUDE.md                      this repository's own contract (it runs its own harness)
@@ -158,8 +153,15 @@ harness/
 ├── boilerplate/                   seeds: CLAUDE.md.template, docs/, vault/, templates/, tools/, workflow, .gitignore snippet
 │   └── scaffold/                  the layered layout as folders and READMEs, in no language — optional
 ├── stacks/                        javascript, python, java, nestjs-sequelize — off by default
-├── scripts/                       validate-skills, install-smoke, stacks-test, self-check
+├── scripts/                       validate-skills, runbook-check, install-smoke, stacks-test, self-check
 ├── docs/design/                   failure-classes.md — why each mechanism exists
+├── docs/diagrams/                 the two drawings above, source and image
 ├── docs/dev/                      this repository's own state board, lessons and process map
 └── .github/workflows/             harness-check.yml — self-check on PR and push
 ```
+
+---
+
+## Licence
+
+[MIT](LICENSE).

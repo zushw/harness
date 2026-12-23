@@ -65,7 +65,7 @@ executable; choosing the mechanism needs its own research and is a task of its o
 
 ## Waiting for a human decision
 
-The licence, and publishing the repository (`project.repository` in `tools/harness.config.json`).
+Publishing the repository (`project.repository` in `tools/harness.config.json`).
 
 ## Uncorrected findings
 
