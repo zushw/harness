@@ -58,7 +58,7 @@ vendor-neutral doctrine for coding agents.
 | **the suite gate** | `tools/test-baseline.mjs` | failing tests compared by name against a committed baseline |
 | **the hooks test** | `tools/hooks-test.mjs` | cases counted by its last line (`node tools/hooks-test.mjs \| tail -1`), including the ones a badly written guard breaks, the convergence pass and the verification hooks in scratch repositories so they run whatever branch you are on |
 | **the seeds** | `boilerplate/` | `CLAUDE.md.template`, the documentation architecture (state board, lessons, deploy obligations, roadmap, ADR index, business rules with statuses, test strategy, overview, vault map), five templates, the CI workflow, a `.gitignore` snippet, the default config |
-| **the stack packs** | `stacks/` | chosen at install, one per language: `javascript`, `python` and `java` add their test commands, test file names, registry and manifest reading; `nestjs-sequelize` adds rules, the audit addendum and a gate extension, and is the fullest example of how to write another. Off by default |
+| **the stack packs** | `stacks/` | chosen at install, one per language: `javascript`, `python`, `java` and `go` add their test commands, test file names, registry and manifest reading; `nestjs-sequelize` adds rules, the audit addendum and a gate extension, and is the fullest example of how to write another. Off by default |
 | **the install contract** | `harness.manifest.json` | what is law (copied as is), what is scaffold (seeded once), what is rendered, what a pack adds, every parameter |
 
 ### The documentation gate, in one line each
@@ -153,7 +153,7 @@ harness/
 │   └── harness.config.json        THIS repository's runtime config (destinations get the seed)
 ├── boilerplate/                   seeds: CLAUDE.md.template, docs/, vault/, templates/, tools/, workflow, .gitignore snippet
 │   └── scaffold/                  the layered layout as folders and READMEs, in no language — optional
-├── stacks/                        javascript, python, java, nestjs-sequelize — off by default
+├── stacks/                        javascript, python, java, go, nestjs-sequelize — off by default
 ├── scripts/                       validate-skills, runbook-check, install-smoke, stacks-test, self-check
 ├── docs/design/                   failure-classes.md — why each mechanism exists
 ├── docs/diagrams/                 the two drawings above, source and image

@@ -111,6 +111,16 @@
       "configPatch": "stacks/java/harness.config.patch.json",
       "readme": "stacks/java/README.md"
     },
+    "go": {
+      "description": "Go: the go test flags that run nothing, the test guard's failure calls and subtests, go.mod dependencies checked on the public module proxy, the suite gate over a JUnit report made from go test -json.",
+      "copy": [
+        { "from": "stacks/go/stack.mjs", "to": "tools/stacks/go.mjs" },
+        { "from": "stacks/go/go-junit.mjs", "to": "tools/go-junit.mjs" },
+        { "from": "stacks/go/rules/", "to": ".claude/rules/" }
+      ],
+      "configPatch": "stacks/go/harness.config.patch.json",
+      "readme": "stacks/go/README.md"
+    },
     "nestjs-sequelize": {
       "requires": ["javascript"],
       "description": "NestJS 11 + Sequelize 6 + PostgreSQL + Jest. House style, test conventions, migrations, operational scripts, the audit addendum, and the gate extension that inventories controller routes and migrations.",

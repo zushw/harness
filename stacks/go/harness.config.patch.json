@@ -1,0 +1,14 @@
+{
+  "_readMe": [
+    "Merged into tools/harness.config.json when the go pack is installed. tests.filePatterns of",
+    "several packs are JOINED with each other; every other array replaces. A project with a second",
+    "stack keeps one tests.runner: choose it, and write the folders of both in paths. Set paths to",
+    "the folders your packages live in: the stop gate asks nothing about code outside them. What",
+    "follows {out} goes to `go test`, so flags such as -race or -p 2 are added there."
+  ],
+  "paths": { "sourceRoots": ["cmd", "internal", "pkg"], "testRoots": ["cmd", "internal", "pkg"] },
+  "tests": {
+    "filePatterns": ["**/*_test.go"],
+    "runner": { "format": "junit-xml", "command": "node tools/go-junit.mjs {out} ./..." }
+  }
+}

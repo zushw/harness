@@ -5,6 +5,9 @@
 
 ## In flight
 
+**The Go pack is on the pushed branch `feat/go-pack`,** with the lookup of a `go get` and a hooks test
+that a project's own testing paths no longer break. It waits for a pull request into `main`.
+
 **Version 0.1.0, with code verification.** The seven rules, the thirteen skills (each with an
 `effort`), three subagents (`reviewer`, `mapper`, `stage-runner`), eight hooks — four of them
 verifying code: after an edit, on a weakened test, on a new dependency, and the stop gate before a
@@ -41,7 +44,7 @@ run does not settle the cost.
 and what its shell commands wrote, and a failing test or check holds the turn twice.
 
 **The core knows no language; a stack pack adds it.** The hooks load `tools/stacks/*.mjs`; the
-`javascript`, `python` and `java` packs are chosen at install. The suite gate reads Jest's JSON or
+`javascript`, `python`, `java` and `go` packs are chosen at install. The suite gate reads Jest's JSON or
 JUnit XML, and an edit to a dependency manifest is asked about with or without a pack. The core
 still carries default patterns of several ecosystems for test commands and test weakening, as a
 fallback. No pack yet for other languages, and the `java` pack does not read a Gradle manifest by

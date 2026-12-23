@@ -156,5 +156,107 @@ function scratch(dir, ...packs) {
   }
 }
 
+// ---- go · test runs, the test guard, go.mod read by name, the module proxy and the report
+{
+  const D = fs.mkdtempSync(path.join(os.tmpdir(), 'stacks-go-'));
+  const session = `stacks-test-go-${process.pid}`;
+  const stateOf = path.join(os.tmpdir(), `claude-verify-${session}.json`);
+  const write = (file, text) => fs.writeFileSync(path.join(D, file), text);
+  const hook = (script, tool_name, { file, ...tool_input }) =>
+    spawnSync('node', [path.join(ROOT, 'tools', script)], {
+      cwd: D,
+      input: JSON.stringify({ cwd: D, session_id: session, tool_name, tool_input: { ...tool_input, ...(file && { file_path: path.join(D, file) }) } }),
+      encoding: 'utf8',
+      env: { ...process.env, HARNESS_NO_NETWORK: '1' },
+    }).stdout;
+  const counted = (command) => {
+    fs.rmSync(stateOf, { force: true });
+    hook('hook-after-tool.mjs', 'Bash', { command });
+    return fs.existsSync(stateOf) && Boolean(JSON.parse(fs.readFileSync(stateOf, 'utf8')).lastTestRun);
+  };
+  const env = { GOPROXY: process.env.GOPROXY, GONOPROXY: process.env.GONOPROXY };
+  const real = globalThis.fetch;
+  try {
+    scratch(D, 'go');
+    write('tools/harness.config.json', JSON.stringify({ tests: { filePatterns: ['**/*_test.go'] } }));
+    for (const cmd of ['go test ./...', 'go test -race -count=1 ./...', 'go test -run TestSave ./store', 'go test ./store -args -c', 'go -C api test ./...'])
+      pass(counted(cmd), `[go, test run] ${cmd}`);
+    for (const cmd of ['go test -c ./store', 'go test -list . ./...', 'go test -n ./...', "go test -run='^$' -bench . ./...", "go test -run '^$' ./...", 'go -C api build ./...', 'go vet ./...'])
+      pass(!counted(cmd), `[go, not a test run] ${cmd}`);
+
+    const before = 'func TestX(t *testing.T) {\n\tt.Run("a", f)\n\tif bad {\n\t\tt.Fatalf("x")\n\t}\n}\n';
+    write('a_test.go', before);
+    const rewritten = (content) => hook('hook-guard-tests.mjs', 'Write', { file: 'a_test.go', content });
+    pass(/assertions go down/.test(rewritten(before.replace('t.Fatalf("x")', 'return'))), '[go, ask] a t.Fatalf removed');
+    pass(/test cases go down/.test(rewritten(before.replace('t.Run("a", f)', ''))), '[go, ask] a subtest removed');
+    pass(/skip or focus marker/.test(rewritten(`//go:build ignore\n\n${before}`)), '[go, ask] a test file taken out of the build');
+    pass(!rewritten(`${before}\nfunc TestY(t *testing.T) { t.Error("y") }\n`), '[go, pass] a case added');
+
+    const mod = (body) => `module github.com/acme/api\r\n\r\ngo 1.27\r\n\r\n${body.replaceAll('\n', '\r\n')}`;
+    write('go.mod', mod('require (\n\tx.io/one v1.0.0\n)\n'));
+    const asked = (body) => hook('hook-guard-deps.mjs', 'Write', { file: 'go.mod', content: mod(body) });
+    const added = asked('require x.io/two v1.0.0 // note\n\nrequire (\n\tx.io/one v1.0.0\n\tx.io/three v1.0.0 // indirect\n\t// x.io/four v1.0.0\n)\n\nexclude x.io/five v1.0.0\n');
+    pass(/x\.io\/two: /.test(added) && /x\.io\/three: /.test(added) && !/one|four|five|note/.test(added), '[go, ask] go.mod asks about the new names only', added);
+    const swapped = asked('require x.io/one v1.0.0\n\nreplace x.io/one => y.io/fork v1.0.0\n');
+    pass(/y\.io\/fork: /.test(swapped) && !/x\.io/.test(swapped), '[go, ask] what a replace brings in is a new name', swapped);
+    pass(!asked('require x.io/one v1.2.0\n\nreplace x.io/one => ../one\n'), '[go, pass] a version bump, and a replace by a local folder');
+
+    const got = (command) => hook('hook-guard-deps.mjs', 'Bash', { command });
+    const named = got('go get -u -tags integration x.io/one@v1.2.0 git.sr.ht/~who/two/...');
+    pass(/x\.io\/one: /.test(named) && /git\.sr\.ht\/~who\/two: /.test(named) && !/integration/.test(named), '[go, ask] go get asks about each module, with no version', named);
+    for (const cmd of ['go get x.io/one@none', 'go get go@1.27.5 toolchain@go1.27.5', 'go get -u ./...', 'go get -modfile tools.mod'])
+      pass(!got(cmd), `[go, pass] ${cmd}`, got(cmd));
+
+    const go = (await import('../stacks/go/stack.mjs')).default;
+    const read = go.manifests?.[0].read(mod('require x.io/one v1.0.0\nreplace x.io/one => ../one\n'));
+    pass(['x.io/one', 'github.com/acme/lib', 'worklocal/lib'].every((n) => read?.elsewhere(n)), '[go] a replaced, a sibling or a hostless module may rightly not be public');
+    pass(read && !read.elsewhere('github.com/other/lib'), '[go] a stranger of the same host has to be public');
+
+    const { lookup } = await import('../tools/hook-guard-deps.mjs');
+    const urls = [];
+    globalThis.fetch = async (url) => {
+      urls.push(url);
+      if (/nope|\/x\.io\/@v/.test(url)) return new Response(null, { status: 404 });
+      if (url.endsWith('.info')) return Response.json({ Time: '2014-07-17T22:42:52Z' });
+      return new Response(url.includes('untagged') ? '' : 'v0.10.0\nv0.2.0\nv0.2.1-rc.1\n');
+    };
+    process.env.GOPROXY = 'https://proxy.golang.org,direct';
+    process.env.GONOPROXY = '*.corp.example,github.com/acme/*';
+    const found = await lookup('go', 'github.com/BurntSushi/toml', [go]);
+    pass(/^2014/.test(found.created) && urls[1] === 'https://proxy.golang.org/github.com/!burnt!sushi/toml/@v/v0.2.0.info', '[go] a module is dated by its lowest version, with its capitals escaped', JSON.stringify(found) + urls.join(' '));
+    const untagged = await lookup('go', 'x.io/untagged', [go]);
+    pass(untagged.exists === true && !untagged.created, '[go] a module with no release exists, with no age');
+    pass((await lookup('go', 'x.io/nope', [go])).exists === false, '[go] a name the proxy does not have');
+    const inside = await lookup('go', 'x.io/tools/nope/nope', [go]);
+    pass(inside.exists === true && /^2014/.test(inside.created), '[go] a package inside a module is found by its module', JSON.stringify(inside));
+    const { bareName, parseInstalls } = await import('../tools/hook-guard-deps.mjs');
+    const asCommand = parseInstalls('go get x.io/nope@latest')[0];
+    pass((await lookup(asCommand.ecosystem, bareName(asCommand.ecosystem, asCommand.names[0]), [go])).exists === false, '[go] a name invented in a go get is not on the proxy');
+    urls.length = 0;
+    const kept = [];
+    for (const name of ['git.corp.example/team/lib', 'github.com/acme/secret/v2']) kept.push(await lookup('go', name, [go]));
+    pass(!urls.length && kept.every((r) => /GOPRIVATE/.test(r.unknown || '')), '[go] a private name does not leave the machine', JSON.stringify(kept) + urls.join(' '));
+    process.env.GOPROXY = 'https://goproxy.corp.example';
+    pass(/GOPROXY/.test((await lookup('go', 'x.io/one', [go])).unknown || '') && !urls.length, '[go] a project that does not use the public proxy is not looked up there');
+  } finally {
+    globalThis.fetch = real;
+    for (const [k, v] of Object.entries(env)) if (v === undefined) delete process.env[k]; else process.env[k] = v;
+    fs.rmSync(D, { recursive: true, force: true });
+    fs.rmSync(stateOf, { force: true });
+  }
+
+  // the shapes below are what Go 1.27.5 printed for a package of each kind
+  const { toJUnit } = await import('../stacks/go/go-junit.mjs');
+  const events = (...list) => toJUnit(list.map(([Package, Action, Test]) => JSON.stringify({ Package, Action, Test })).concat('not json'));
+  const failed = (xml) => [...xml.matchAll(/classname="([^"]*)" name="([^"]*)"><failure\/>/g)].map((m) => `${m[1]} ${m[2]}`).join();
+  pass(failed(events(['p', 'run', 'TestA'], ['p', 'pass', 'TestA'], ['p', 'run', 'TestB/x<"y"'], ['p', 'fail', 'TestB/x<"y"'], ['p', 'fail'])) === 'p TestB/x&lt;&quot;y&quot;', '[go-junit] the failing case is named, and only it');
+  pass(/^p <|^p &lt;/.test(failed(events(['p', 'fail']))), '[go-junit] a package that does not build is a failure');
+  pass(/^p &lt;/.test(failed(events(['p', 'run', 'TestA'], ['p', 'pass', 'TestA'], ['p', 'fail']))), '[go-junit] a TestMain that fails after its cases pass is a failure');
+  pass(failed(events(['p', 'run', 'TestA'], ['p', 'fail', 'TestA'], ['p', 'run', 'TestDies'], ['p', 'fail'])) === 'p TestA,p TestDies', '[go-junit] the case that killed the process is named beside a known failure');
+  pass(failed(events(['p', 'run', 'TestA'], ['p', 'fail', 'TestA'], ['p', 'run', 'TestA'], ['p', 'pass', 'TestA'], ['p', 'fail'])) === 'p TestA', '[go-junit] a case that failed once in several runs failed');
+  const quiet = events(['p', 'run', 'TestA'], ['p', 'skip', 'TestA'], ['p', 'pass'], ['q', 'skip']);
+  pass(/<skipped\/>/.test(quiet) && !/failure|"q"/.test(quiet), '[go-junit] a skipped case is not a failure, and a package with no tests is not a suite', quiet);
+}
+
 console.log(`${ran} cases, ${failures} failure(s).`);
 process.exit(failures ? 1 : 0);
