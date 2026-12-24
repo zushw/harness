@@ -1,12 +1,15 @@
-# State — updated on 2026-12-23
+# State — updated on 2026-12-24
 
 > **Rule of this file: state is REPLACED, never appended** — there is no "before, on…" here. What
 > happened lives in the `git log`.
 
 ## In flight
 
-**The Go pack is on the pushed branch `feat/go-pack`,** with the lookup of a `go get` and a hooks test
-that a project's own testing paths no longer break. It waits for a pull request into `main`.
+**A plan is asked whether its proposal was attacked.** The skill `stage-plan` has four questions for a
+proposal, and the stop gate holds a plan with every task pending until the table with the answers has
+no empty cell. Tried on one real case, with agents that had it and agents that had not: the repeated
+data left the favourite option, and nobody recommended what was not settled. An agent that starts
+again when questioned did not depend on it.
 
 **Version 0.1.0, with code verification.** The seven rules, the thirteen skills (each with an
 `effort`), three subagents (`reviewer`, `mapper`, `stage-runner`), eight hooks — four of them
