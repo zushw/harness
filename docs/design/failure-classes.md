@@ -238,3 +238,16 @@ test was one more line to answer: stopping twice ended the turn.
 files are measured before and after each shell command — and the gate asks about that. A failed test
 run is remembered until a run passes, and holds the turn `stop.maxBlocks` times before it is let
 through, telling the human the tests are red.
+
+## 24. A proposal nobody attacked before the human
+
+**What happened.** A plan recommended a storage key whose speed was already falling along its own test.
+Its replacement stored the same minute twice. Then an option that one line of arithmetic rules out — 36
+million records passed by to use 720 — was measured and put in the table to be weighed. The code had a
+reviewer; the plan had none, and the stop gate, which did fire on it, asked for the acceptance criteria
+of work that had not been approved.
+
+**Mechanism.** The skill `stage-plan` asks four questions of a proposal, and the plan carries the
+answers in a table. While every task is pending, `hook-stop-gate` asks for that table, with no empty
+cell, in place of the open criteria. It proves that the questions were answered, not that the answers
+are right.
