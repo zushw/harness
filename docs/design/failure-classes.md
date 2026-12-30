@@ -256,7 +256,7 @@ are right.
 
 **What happened.** The rule to record what escaped was in the entry file, in the process map and in
 three skills. One project closed twelve deliveries with a plan and recorded one lesson; another
-closed twenty-five and recorded none. The state board of the first was corrected eleven times in commits
+closed twenty-five and recorded three. The state board of the first was corrected eleven times in commits
 of its own for the same cause, and the rule that the third repetition changes the check was never
 applied, because nobody was counting. The one improvement it did make stayed in its copy of a skill, and three others,
 from another project, waited in a table for somebody to carry them.
