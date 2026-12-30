@@ -58,8 +58,8 @@ Wrong documentation causes no merge conflict, no red test, no line in a diff. Pu
 - **A new document nobody accounts for.** → `document-declared`: every versioned document either
   belongs to an area of the map or declares, with a reason, why freshness does not apply to it.
 - **The state board says "in flight" about something merged.** → `board-fresh` compares the board's
-  date with the release branch. And the process rule: whoever merges updates the board, in the same
-  step.
+  date with the release branch. And the process rule: the board speaks of Stages, as they will read
+  once merged, and never of a push or a pull request, which GitHub answers.
 - **A key's meaning changed because a new consumer appeared, and the file describing the key was
   never touched.** No sweep by stage name or by edited file can see this. → `env-key-consumers`
   snapshots, per environment variable, the set of files that read it; when the set moves, the gate

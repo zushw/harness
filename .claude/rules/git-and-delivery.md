@@ -115,6 +115,8 @@ pass, **the merge into the integration branch**.
   branch** — no PR number in the command, `--admin`, a failing lookup, or no network all deny.
   ⚠️ So `gh pr merge` **always carries the number**: without it the command merges the PR of the
   current branch, which the guard has no way to check before answering.
+- **The state board speaks of Stages, as they will read once merged**, and is written at the
+  documentation closing. Push, PR and merge are asked of GitHub (`gh pr list`), never committed.
 - `--force` on a branch already pushed is the human's decision, always.
 - `.env`, service-account keys and real credentials never enter a commit — not in a doc, not in a
   fixture. A secret that reached git is **rotated**, not deleted: the old commit keeps it.

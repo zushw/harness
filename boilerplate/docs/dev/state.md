@@ -13,9 +13,9 @@
 **Nothing in flight.** The next is Stage N.M (`docs/roadmap.md`), which <one line saying what it
 delivers>.
 
-<!-- When something is in flight: the branch, the Stage, the tier, and what becomes true when it
-     merges. When something merged since the last update: "Merged into <integration> on <date>
-     (<hash>): <Stage> (<PR>)", one paragraph, and what it did NOT change in production. -->
+<!-- One paragraph for the last Stage closed: what became true, and what it did NOT change in
+     production. Written at its documentation closing, as it will read once merged. Pushes, pull
+     requests and merges stay out: `gh pr list` answers them. -->
 
 ## Deploy obligations
 
