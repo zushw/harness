@@ -43,7 +43,7 @@ A project that already sets `core.hooksPath` (another hook manager) keeps its ow
 `node tools/git-pre-push.mjs` from its `pre-push`.
 
 These files update when the harness updates. Do not edit them in the destination: a fix belongs in
-the harness, so every project receives it.
+the harness, so every project receives it. It gets there as an issue (skill `docs-close-the-stage` §6).
 
 ## 2. The scaffold — seeded once, then yours
 
