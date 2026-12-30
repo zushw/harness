@@ -10,6 +10,15 @@ and the merge into the integration branch, and the board no longer records any o
 tried in a real Stage. To compare with: the eleven Stages of `charge-service` took 30 messages of the human and US$ 7.65 at
 list price from the first yes to the merge, read from the transcripts, which are not versioned.
 
+**A finished Stage is asked what escaped its checks.** The stop gate lists the corrections of the
+delivery and holds the turn until the plan names the lessons they left, each with why it happened and
+why nothing caught it; what belongs to the harness leaves as an issue here. Run over past deliveries
+that had a plan: it would have asked in 12 of 12 of `charge-service`, and in 14 of 25 (the others had
+tasks still open) and 2 of 2 of two private projects. Not yet answered by an agent in a real
+Stage; what shows that it works is the same cause not coming back. Four checks that were stuck in
+projects are now in `stage-plan` and `docs-close-the-stage`; only the one from `charge-service` was
+used before.
+
 **A plan is asked whether its proposal was attacked.** The skill `stage-plan` has four questions for a
 proposal, and the stop gate holds a plan with every task pending until the table with the answers has
 no empty cell. Tried on one real case, with agents that had it and agents that had not: the repeated
