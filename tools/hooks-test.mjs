@@ -145,6 +145,8 @@ const pass = (ok, label, detail) => {
   console.log(`  ${ok ? 'ok  ' : 'FAIL'} ${label}`);
   if (!ok && detail) console.log(`        ${detail}`);
 };
+/** What a hook of the settings runs, in one line: the program and its arguments. */
+const lineOf = (h) => [h.command, ...(h.args || [])].join(' ');
 const guard = path.join(ROOT, 'tools', 'hook-guard-merge.mjs');
 
 /** Runs one command through the merge guard and reports its verdict. `cwd` decides which
@@ -455,7 +457,10 @@ pass(here.includes('additionalContext'), "[injects] this repository's own rule f
     pass(!planned('pending', HEAD + '| **one key** | 1 write | the order | none found: ran to the end |\n'), '[silent] a plan not started, with every cell answered');
     pass(!planned('pending', '## The proposal, attacked\n\nNo choice: the contract fixes the format.\n'), '[silent] a plan that says why there was nothing to choose');
     pass(/has no table under/.test(planned('pending', '## The proposal, attacked\n\nNo choice:\n')), '[block] "No choice" with no reason');
-    pass(/1 unchecked item/.test(planned('done', '')), '[block] once a task moves, the open criteria are asked about again');
+    pass(!planned('done', ''), '[silent] a Stage in progress: its criteria are open because the work is');
+    pass(!planned('blocked by the review', ''), '[silent] the same while a task is blocked');
+    write('docs/stages/s1.md', '## State\n\n| # | Task | Status | Commit |\n|---|---|---|---|\n| 1 | first | done | — |\n| 2 | second | **done** | — |\n\n## Acceptance criteria\n\n- [ ] it holds\n');
+    pass(/1 unchecked item/.test(stop().json?.reason || ''), '[block] every task done and a criterion still open');
 
     // — a plan whose tasks are all done is asked what got past its checks
     const finished = (answer, status = 'done') => {
@@ -599,9 +604,9 @@ pass(here.includes('additionalContext'), "[injects] this repository's own rule f
     pass(!/FAILED/.test(stop('healed').reason || ''), '[pass] an interrupted run is not a red test');
 
     const settings = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude/settings.json'), 'utf8')).hooks;
-    const wired = (event) => (settings[event] || []).flatMap((h) => h.hooks.map((x) => x.command));
+    const wired = (event) => (settings[event] || []).flatMap((h) => h.hooks.map(lineOf));
     pass(wired('SessionStart').some((c) => /--baseline --track/.test(c)) && wired('PreToolUse').some((c) => /hook-after-tool\.mjs --before/.test(c)) && wired('PostToolUseFailure').some((c) => /hook-after-tool/.test(c)), '[wired] the settings call all three');
-    pass(settings.SessionStart.some((e) => e.matcher.split('|').includes('fork') && e.hooks.some((x) => /--baseline --track/.test(x.command))), '[wired] a forked session records its baseline too: without it, it is asked about the changes of others');
+    pass(settings.SessionStart.some((e) => e.matcher.split('|').includes('fork') && e.hooks.some((x) => /--baseline --track/.test(lineOf(x)))), '[wired] a forked session records its baseline too: without it, it is asked about the changes of others');
   } finally {
     fs.rmSync(D, { recursive: true, force: true });
     for (const f of fs.readdirSync(os.tmpdir())) if (f.startsWith(`claude-verify-${prefix}`)) fs.rmSync(path.join(os.tmpdir(), f), { force: true });
@@ -871,6 +876,9 @@ pass(here.includes('additionalContext'), "[injects] this repository's own rule f
     fs.writeFileSync(path.join(D, 'tools/harness.config.json'), JSON.stringify({ ...config, telemetry: { enabled: false } }));
     bash('hook-guard-merge.mjs', 'git push origin main');
     pass(!fs.existsSync(log), '[off] telemetry.enabled false writes nothing');
+    fs.rmSync(path.join(D, '.harness'), { recursive: true, force: true });
+    fs.rmSync(path.join(D, 'tools/harness.config.json'));
+    pass(/"deny"/.test(bash('hook-guard-merge.mjs', 'git push origin main').stdout) && !fs.existsSync(path.join(D, '.harness')), '[off] a repository that does not run the harness is left as it was');
     fs.writeFileSync(path.join(D, 'tools/harness.config.json'), JSON.stringify(config));
 
     // a transcript with a known price
@@ -1129,7 +1137,29 @@ pass(here.includes('additionalContext'), "[injects] this repository's own rule f
 
 {
   const wiring = JSON.parse(fs.readFileSync(path.join(ROOT, '.claude/settings.json'), 'utf8')).hooks;
-  pass(wiring.PreToolUse.some((e) => /\bEdit\b/.test(e.matcher) && e.hooks.some((h) => /hook-guard-deps/.test(h.command))), '[wired] the dependency guard watches edits too');
+  pass(wiring.PreToolUse.some((e) => /\bEdit\b/.test(e.matcher) && e.hooks.some((h) => /hook-guard-deps/.test(lineOf(h)))), '[wired] the dependency guard watches edits too');
+
+  // Hooks run in the directory the shell is in, and Claude Code goes on when a script is not found: a
+  // path that only holds at the root turns every guard off after a `cd`, with nothing on the screen.
+  const D = fs.mkdtempSync(path.join(os.tmpdir(), 'hooks-where-'));
+  const session = `hooktest-where-${process.pid}`;
+  try {
+    for (const h of new Map(Object.values(wiring).flat().flatMap((e) => e.hooks).map((h) => [lineOf(h), h])).values()) {
+      const at = (s) => s.replaceAll('${CLAUDE_PROJECT_DIR}', ROOT);
+      const r = spawnSync(at(h.command), (h.args || []).map(at), {
+        cwd: D,
+        shell: !h.args,
+        input: JSON.stringify({ session_id: session, cwd: D }),
+        encoding: 'utf8',
+        timeout: 60000,
+        env: { ...process.env, CLAUDE_PROJECT_DIR: ROOT, HARNESS_NO_LOG: '1' },
+      });
+      pass(!r.error && !/Cannot find module/.test(r.stderr), `[wired] found from another directory: ${lineOf(h)}`, r.error?.message || r.stderr.split('\n').find((l) => /Error/.test(l)));
+    }
+  } finally {
+    fs.rmSync(D, { recursive: true, force: true });
+    for (const f of fs.readdirSync(os.tmpdir())) if (f.startsWith(`claude-verify-${session}`)) fs.rmSync(path.join(os.tmpdir(), f), { force: true });
+  }
 }
 
 /**

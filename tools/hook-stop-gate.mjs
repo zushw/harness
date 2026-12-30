@@ -16,7 +16,7 @@
  * | the human's question | the check |
  * |---|---|
  * | "is the documentation up to date?" | `tools/docs-check.mjs` is green; code changed ⇒ some document changed |
- * | "is anything pending?" | no TODO/FIXME added in the diff; no unchecked `- [ ]` in a Stage plan this session touched |
+ * | "is anything pending?" | no TODO/FIXME added in the diff; no unchecked `- [ ]` in a Stage plan this session touched, once every task of it is done |
  * | "did you try to bring it down before proposing it?" | a Stage plan with every task pending has `## The proposal, attacked`, with no empty cell |
  * | "why did this get through, and what stops it next time?" | a Stage plan with every task done has `**What escaped:**` answered, and each lesson it names has no empty cell |
  * | "did the tests run?" | a test command ran AFTER the last edit to code (the clock `hook-after-tool.mjs` keeps) |
@@ -110,6 +110,7 @@ const section = (text, title) => {
 };
 const cells = (l) => l.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim());
 const tasksOf = (text) => section(text, 'State').filter((l) => /^\s*\|\s*\d+\s*\|/.test(l)).map(cells);
+const isDone = (c) => /^[\s*_`✅]*done\b/i.test(c[2] || '');
 const isEmpty = (c) => /^(|-|—|…|\.\.\.|\?)$/.test(c);
 
 /**
@@ -151,7 +152,7 @@ function corrections(root, range, cfg) {
  */
 function owedByClosing(root, file, text, baseHead, cfg) {
   const tasks = tasksOf(text);
-  if (!tasks.length || !tasks.every((c) => /^[\s*_`✅]*done\b/i.test(c[2] || ''))) return '';
+  if (!tasks.length || !tasks.every(isDone)) return '';
   let lessons;
   try {
     lessons = fs.readFileSync(path.join(root, LESSONS), 'utf8').split(/\r?\n/);
@@ -269,6 +270,9 @@ async function main() {
       const owed = owedByProposal(text);
       if (owed) add(`proposal:${f}`, `${f} ${owed}`);
       if (owed !== null) continue;
+      // with a task still to do, the criteria are open because the work is: saying so at every pause
+      // costs an answer and tells nobody anything. A plan with no table of tasks is always asked.
+      if (!tasksOf(text).every(isDone)) continue;
       const open = (text.match(/^\s*[-*] \[ \]/gm) || []).length;
       if (open) add(`plan:${f}`, `${f} has ${open} unchecked item(s). Finish them, or say which stay open and why.`);
       const lesson = owedByClosing(root, f, text, state.baseHead, cfg);

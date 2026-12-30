@@ -217,7 +217,7 @@ consumers of each environment key, dead identifiers, cited commits, roadmap vers
 completeness of every skill. **Run it and paste the output.** If it flags, fix before continuing.
 The stop gate (`tools/hook-stop-gate.mjs`) runs the same script by itself before any turn that
 changed the repository can end, together with "code changed ⇒ a document changed" and "no unchecked
-item left in the plan this session touched" — so this section is the pass that reads, not the one
+item left in a plan whose tasks are all done" — so this section is the pass that reads, not the one
 that remembers to run.
 
 ⚠️ **What the script does NOT catch, and why §2.2 stays yours:** an identifier that exists and whose

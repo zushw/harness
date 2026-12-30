@@ -10,6 +10,11 @@ and the merge into the integration branch, and the board no longer records any o
 tried in a real Stage. To compare with: the eleven Stages of `charge-service` took 30 messages of the human and US$ 7.65 at
 list price from the first yes to the merge, read from the transcripts, which are not versioned.
 
+**The hooks hold wherever the shell is, and the stop gate waits for the last task.** Each hook is called
+by its path from the project folder: before, a `cd` into a subfolder turned all of them off. Tried
+with Claude Code 2.1.358 on Windows, in a repository and in a worktree of it. A project has this only
+when its copy is updated. The open criteria of a plan are asked about when every task of it is done.
+
 **A finished Stage is asked what escaped its checks.** The stop gate lists the corrections of the
 delivery and holds the turn until the plan names the lessons they left, each with why it happened and
 why nothing caught it; what belongs to the harness leaves as an issue here. Run over past deliveries
