@@ -63,11 +63,13 @@ or why the change did not call for it>
 ### 6. State and next step
 - The branch, and the commit range ready for review.
 - What was **deliberately** left out.
+- What escaped, and the check that stops it now. An issue for the harness: its title and whole text.
 - What the human needs to decide next.
 
 ### 7. Approval
 <one question: push, open the PR and merge it into the integration branch once its checks pass? It
-says exactly what goes to the server: the branch, the commit range, and what stayed out>
+says exactly what goes to the server: the branch, the commit range, the issue for the harness if §6
+has one, and what stayed out>
 ```
 
 ---

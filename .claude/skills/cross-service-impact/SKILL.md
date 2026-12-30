@@ -228,7 +228,7 @@ It applies in both directions of the error: the card that **was not opened** and
 opened **describing what nobody verified**.
 
 A lesson is only learned when it has become **a mechanical check or an item on a named list** of
-this file — §8 is that list, and it is where the new row goes. Recording in the lessons file without
+this file — §8 is that list, and the new row reaches it as `docs-close-the-stage` §6 says. Recording in the lessons file without
 propagating to §8 is committing the same error again, with a different subject.
 
 ---

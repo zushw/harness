@@ -251,3 +251,19 @@ of work that had not been approved.
 answers in a table. While every task is pending, `hook-stop-gate` asks for that table, with no empty
 cell, in place of the open criteria. It proves that the questions were answered, not that the answers
 are right.
+
+## 25. A cycle that is written and that nothing fires
+
+**What happened.** The rule to record what escaped was in the entry file, in the process map and in
+three skills. One project closed twelve deliveries with a plan and recorded one lesson; another
+closed twenty-five and recorded none. The state board of the first was corrected eleven times in commits
+of its own for the same cause, and the rule that the third repetition changes the check was never
+applied, because nobody was counting. The one improvement it did make stayed in its copy of a skill, and three others,
+from another project, waited in a table for somebody to carry them.
+
+**Mechanism.** When every task of a plan is done, `hook-stop-gate` lists the corrections of that
+delivery and asks what escaped; the row it asks for says why it happened and why nothing caught it,
+and a `fix` committed after the closing asks again. What belongs to the harness leaves as an issue, on
+the same yes as the delivery. It proves that the questions were answered, not that the answers are
+right, and work with no plan is not asked. The figures come from the `git log` and the lessons file of
+two projects, read on 2026-12-30.

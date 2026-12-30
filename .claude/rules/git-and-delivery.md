@@ -103,7 +103,8 @@ pass, **the merge into the integration branch**.
 
 - **"Done" is not permission.** Neither is the approved plan, nor the approval of a previous stage.
   The push is the first irreversible step: from there on someone else can build on the work.
-- **The question names the three steps, and one yes covers them, for this Stage only.** A narrower
+- **The question names the three steps, and one yes covers them, for this Stage only.** An issue for
+  the harness (skill `docs-close-the-stage` §6) is a fourth step, when the question names it. A narrower
   answer ("only push") is followed as given. A red check, a conflict or a commit made after the yes
   that is not a merge of the integration branch → stop and ask again. First time,
   `git push -u origin <branch>`.
