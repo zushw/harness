@@ -94,7 +94,7 @@ when it has become a mechanical check or a question on a named list.
 ## 7. Close the adoption like any Stage
 
 Audit (few risks will apply to an install), documentation closing (the three
-sweeps, the interrogation by plan section), the report, and the request for approval to push. Then
+sweeps, the interrogation by plan section), the report, and its question about the delivery. Then
 the cards in the sibling repositories for anything the adoption revealed they must know.
 
 ## What to avoid

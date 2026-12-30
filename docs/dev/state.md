@@ -1,9 +1,14 @@
-# State — updated on 2026-12-24
+# State — updated on 2026-12-30
 
 > **Rule of this file: state is REPLACED, never appended** — there is no "before, on…" here. What
 > happened lives in the `git log`.
 
 ## In flight
+
+**A delivery takes one yes.** The report ends on one question that covers the push, the pull request
+and the merge into the integration branch, and the board no longer records any of the three. Not yet
+tried in a real Stage. To compare with: the eleven Stages of `charge-service` took 30 messages of the human and US$ 7.65 at
+list price from the first yes to the merge, read from the transcripts, which are not versioned.
 
 **A plan is asked whether its proposal was attacked.** The skill `stage-plan` has four questions for a
 proposal, and the stop gate holds a plan with every task pending until the table with the answers has
