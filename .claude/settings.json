@@ -8,11 +8,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node tools/session-start.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/session-start.mjs"]
           },
           {
             "type": "command",
-            "command": "node tools/hook-stop-gate.mjs --baseline --track"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-stop-gate.mjs", "--baseline", "--track"]
           }
         ]
       }
@@ -23,7 +25,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node tools/hook-question.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-question.mjs"]
           }
         ]
       },
@@ -32,19 +35,23 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node tools/hook-guard-merge.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-guard-merge.mjs"]
           },
           {
             "type": "command",
-            "command": "node tools/hook-rule-by-path.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-rule-by-path.mjs"]
           },
           {
             "type": "command",
-            "command": "node tools/hook-guard-deps.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-guard-deps.mjs"]
           },
           {
             "type": "command",
-            "command": "node tools/hook-after-tool.mjs --before"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-after-tool.mjs", "--before"]
           }
         ]
       },
@@ -53,11 +60,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node tools/hook-guard-tests.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-guard-tests.mjs"]
           },
           {
             "type": "command",
-            "command": "node tools/hook-guard-deps.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-guard-deps.mjs"]
           }
         ]
       }
@@ -68,7 +77,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node tools/hook-after-tool.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-after-tool.mjs"]
           }
         ]
       }
@@ -79,7 +89,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node tools/hook-after-tool.mjs"
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-after-tool.mjs"]
           }
         ]
       }
@@ -89,7 +100,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node tools/hook-stop-gate.mjs",
+            "command": "node",
+            "args": ["${CLAUDE_PROJECT_DIR}/tools/hook-stop-gate.mjs"],
             "timeout": 240
           }
         ]

@@ -267,3 +267,25 @@ and a `fix` committed after the closing asks again. What belongs to the harness 
 the same yes as the delivery. It proves that the questions were answered, not that the answers are
 right, and work with no plan is not asked. The figures come from the `git log` and the lessons file of
 two projects, read on 2026-12-30.
+
+## 26. A guard that turns itself off when the shell moves
+
+**What happened.** The settings called each hook by a path relative to the root of the project, and a hook
+runs in the directory the shell is in. After a `cd` into a subfolder the script was not found, and
+Claude Code goes on when that happens. In December 2026, 102 commands in four projects ran with no
+guard at all. Reproduced with Claude Code 2.1.358 in a throwaway repository: from a subfolder, the agent
+published on the release branch, which the guard exists to refuse.
+
+**Mechanism.** Each hook is `node` with the script under `${CLAUDE_PROJECT_DIR}` in `args`, the form the
+documentation asks for (https://code.claude.com/docs/en/hooks, *Reference scripts by path*); it also
+needs no shell, so it holds on a Windows without Git Bash. `tools/hooks-test.mjs` runs every hook of the
+settings from another directory.
+
+## 27. A question asked before its answer can exist
+
+**What happened.** The stop gate asked for the open criteria of a plan at every end of turn, also while
+the Stage was being built or waited for an approval. Over five projects in the same month it stopped the
+turn 220 times for that alone, and in 217 the agent answered with a sentence and changed nothing.
+
+**Mechanism.** The criteria are asked about once every task of the plan is done. The figures of this
+class and of the one before were counted in the transcripts of the sessions, which are not versioned.

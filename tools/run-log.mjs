@@ -25,6 +25,8 @@ export const logFile = (root) => path.join(logDir(root), 'runs.jsonl');
 export function logEvent(root, cfg, { session = null, gate, outcome, ids }) {
   try {
     if (!root || process.env.HARNESS_NO_LOG || cfg?.telemetry?.enabled === false) return;
+    // the shell may stand in a repository that does not run the harness: nothing is left there
+    if (!fs.existsSync(path.join(root, 'tools/harness.config.json'))) return;
     fs.mkdirSync(logDir(root), { recursive: true });
     const ignore = path.join(logDir(root), '.gitignore');
     if (!fs.existsSync(ignore)) fs.writeFileSync(ignore, '*\n');
