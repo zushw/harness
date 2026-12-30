@@ -6,7 +6,7 @@ description: Writes the final report of a Stage in the fixed format of the house
 
 # Phase 5 — Final report
 
-The last output of the session. **It ends by asking for approval to deliver** — never with the work
+The last output of the Stage. **It ends by asking for approval to deliver** — never with the work
 already pushed, never with a PR already open.
 
 For the part addressed to the human — the summary, the risks, what they need to decide — use the
