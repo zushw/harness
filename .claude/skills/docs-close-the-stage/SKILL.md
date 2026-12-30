@@ -173,6 +173,7 @@ It is the question that catches the most, because it forces enumeration.
 | Was each listed doc touched? | `git diff --stat <integration>...HEAD -- docs/ vault/ README.md CLAUDE.md .env.example .claude/` |
 | Should some doc **not listed** have been? | the contract's table of obligations, read **whole** |
 | Did each risk happen? | happened and resolved → it is documentation; happened and unresolved → it is a finding |
+| Which numbers in the files a page quotes go **against** what the page says? | reopen each file it takes a number from. Each one is in the page: a result that was left out is the one the reader needed |
 | Is the mitigation **written**, or only executed? | a mitigation nobody records is a mitigation the next Stage undoes |
 
 ### 3.8 What I **discovered** during execution that is already written wrong somewhere
