@@ -115,8 +115,6 @@ pass, **the merge into the integration branch**.
   branch** — no PR number in the command, `--admin`, a failing lookup, or no network all deny.
   ⚠️ So `gh pr merge` **always carries the number**: without it the command merges the PR of the
   current branch, which the guard has no way to check before answering.
-- **After the merge, bring the next Stage of the roadmap to its approval in the same turn**: the
-  understanding, then its questions or its plan. The plan waits for its own yes before any code.
 - **The state board speaks of Stages, as they will read once merged**, and is written at the
   documentation closing. Push, PR and merge are asked of GitHub (`gh pr list`), never committed.
 - `--force` on a branch already pushed is the human's decision, always.

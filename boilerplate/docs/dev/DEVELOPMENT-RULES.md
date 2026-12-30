@@ -44,8 +44,7 @@ Technical conventions take precedence over anything said here and live in `CLAUD
 10. **Deliver the report**, ending on **one question**: push, PR and merge into the integration
     branch. Skill `final-report`.
 11. **With the yes, the three steps**, the merge once the checks of the PR pass. Without it, nothing
-    leaves this machine. After the merge, the next Stage starts at step 1 and stops at its questions
-    or its plan.
+    leaves this machine.
 
 **Stop at the merge.** Integration → release is publishing, and it is the human's.
 
