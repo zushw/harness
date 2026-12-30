@@ -41,9 +41,10 @@ Technical conventions take precedence over anything said here and live in `CLAUD
 8. **Close the gates** with pasted evidence (§4), declaring what this environment cannot prove.
 9. **Record what escaped** in `lessons-learned.md` (§6), and propagate the new check to the phase
    where it applies.
-10. **Deliver the report**, ending by **asking for approval** to push. Skill `final-report`.
-11. **With the approval, `git push`. Then ask whether the human wants the PR.** Without approval,
-    nothing leaves this machine.
+10. **Deliver the report**, ending on **one question**: push, PR and merge into the integration
+    branch. Skill `final-report`.
+11. **With the yes, the three steps**, the merge once the checks of the PR pass. Without it, nothing
+    leaves this machine.
 
 **Stop at the merge.** Integration → release is publishing, and it is the human's.
 

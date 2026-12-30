@@ -98,15 +98,18 @@ in a folder the build does not copy (`tools/` here), and say in `CLAUDE.md` whic
 ## Push and PR
 
 Fixed order, never anticipated: audit → documentation closes the stage → gates with evidence →
-report → **explicit approval from the human** → `git push` → **ask whether they want the PR** →
-and, only with their yes, **merge the PR into the integration branch**.
+report → **one question to the human** → with their yes, `git push`, the PR and, once its checks
+pass, **the merge into the integration branch**.
 
 - **"Done" is not permission.** Neither is the approved plan, nor the approval of a previous stage.
   The push is the first irreversible step: from there on someone else can build on the work.
-- The PR is a **second** question, literal, asked after the push. First time,
-  `git push -u origin <branch>`, and in the **same turn** the versioned state says the branch went up.
+- **The question names the three steps, and one yes covers them, for this Stage only.** A narrower
+  answer ("only push") is followed as given. A red check, a conflict or a commit made after the yes
+  that is not a merge of the integration branch → stop and ask again. First time,
+  `git push -u origin <branch>`.
 - **Merging the PR into the integration branch is the agent's only after a yes**, because joining
-  the integration base is not done on one's own. **Into the release branch it never is**: there,
+  the integration base is not done on one's own. Wait with `gh pr checks <n> --watch`; a repository
+  with no checks merges on the gates of the report. **Into the release branch it never is**: there,
   merging is deploying. The guard learned the difference by asking GitHub for the target
   (`gh pr view <n> --json baseRefName`) and **denying everything not provably the integration
   branch** — no PR number in the command, `--admin`, a failing lookup, or no network all deny.
