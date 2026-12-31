@@ -72,12 +72,21 @@
     },
     "append": {
       "_readMe": "Appended to an existing file if the lines are not already there.",
-      "files": [ { "from": "boilerplate/.gitignore.snippet", "to": ".gitignore" } ]
+      "files": [
+        { "from": "boilerplate/.gitignore.snippet", "to": ".gitignore" },
+        { "from": "boilerplate/.gitattributes.snippet", "to": ".gitattributes" }
+      ]
     }
   },
 
   "optional": {
     "_readMe": "Chosen at install, never copied by default. Each entry says what it is for and what it costs, because the wrong answer here is a cost with no return.",
+    "mit-licence": {
+      "description": "The MIT licence, with the year and the holder to fill in. Without a licence file nobody has a clear permission to use a public repository.",
+      "whenToTake": "the repository is public, or will be, and it belongs to whoever is installing",
+      "whenNotTo": "the code of a company, or a repository that stays private: the owner decides that, and never the agent",
+      "copy": [{ "from": "boilerplate/LICENSE-MIT.template", "to": "LICENSE" }]
+    },
     "ports-and-adapters": {
       "description": "The layered layout as folders and READMEs, in no language. Copy it, then declare `architecture.layers` in tools/harness.config.json so the gate holds the dependency rule.",
       "whenToTake": "the system will outlive its first technology choice, or the business rules are worth testing with no database running",

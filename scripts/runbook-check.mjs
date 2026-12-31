@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * runbook-check — runs the copy commands of RUNBOOK-INIT-PROJECT.md into an empty folder and
- * requires everything the manifest calls law or scaffold to be there. `install-smoke` reads the
+ * requires everything the manifest calls law, scaffold or append to be there. `install-smoke` reads the
  * manifest, so a command missing from the runbook never reaches it.
  */
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ const book = fs.readFileSync(path.join(H, 'RUNBOOK-INIT-PROJECT.md'), 'utf8').re
 const upToStacks = book.slice(book.indexOf('## 1.'), book.indexOf('## 4.'));
 const lines = [...upToStacks.matchAll(/```bash\n([\s\S]*?)```/g)]
   .flatMap((m) => m[1].split('\n'))
-  .filter((l) => /^(mkdir|cp) /.test(l));
+  .filter((l) => /^(mkdir|cp|cat) /.test(l));
 
 const D = fs.mkdtempSync(path.join(os.tmpdir(), 'harness-runbook-'));
 const script = [`H='${H.replace(/\\/g, '/')}'`, 'set -e', ...lines].join('\n');
@@ -30,6 +30,10 @@ for (const { from, to } of [...manifest.core.law.copy, ...manifest.core.scaffold
     const target = path.join(D, to, rel);
     if (!fs.existsSync(target)) missing.push(path.join(to, rel).replace(/\\/g, '/'));
   }
+}
+for (const { from, to } of manifest.core.append.files) {
+  const target = path.join(D, to);
+  if (!fs.existsSync(target) || !fs.readFileSync(target, 'utf8').includes(fs.readFileSync(path.join(H, from), 'utf8'))) missing.push(to);
 }
 fs.rmSync(D, { recursive: true, force: true });
 
