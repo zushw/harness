@@ -52,7 +52,13 @@ cp "$H/boilerplate/tools/docs-check.map.json" "$H/boilerplate/tools/docs-check.i
 cp -r "$H/boilerplate/docs/." docs/
 cp -r "$H/boilerplate/vault/." vault/
 cat "$H/boilerplate/.gitignore.snippet" >> .gitignore
+cat "$H/boilerplate/.gitattributes.snippet" >> .gitattributes
 ```
+
+The second one keeps the harness out of the languages GitHub shows for the project: its tools can be more
+JavaScript than a small project has code. A project that has `.mjs` files of its own in `tools/` names
+them back with a line `/tools/<file>.mjs -linguist-vendored` after it. **A project that already has the harness
+gets these lines the same way**: check with `git check-attr linguist-vendored tools/docs-check.mjs`.
 
 ⚠️ **`tools/harness.config.json` is not in that list on purpose:** it carries `{{ }}` placeholders
 and is **rendered**, like `CLAUDE.md` — the manifest lists both under `core.render.files`. Copy it
@@ -63,6 +69,13 @@ the keys.
 
 If a destination folder already exists (a `docs/` with content), copy file by file and keep yours;
 the seeds are skeletons, and `RUNBOOK-ADOPT-EXISTING.md` says how existing documents map onto them.
+
+**The licence is a question for the human, asked here:** is the repository public, or will it be? Then, with
+their yes and never for the code of a company:
+
+```bash
+sed -e "s/{{ year }}/$(date +%Y)/" -e "s/{{ holder }}/<name>/" "$H/boilerplate/LICENSE-MIT.template" > LICENSE
+```
 
 ## 3. The configuration — `tools/harness.config.json`
 

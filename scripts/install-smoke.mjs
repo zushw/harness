@@ -72,6 +72,10 @@ for (const { from, to } of manifest.core.append.files) {
   const dst = path.join(D, to);
   fs.appendFileSync(dst, (fs.existsSync(dst) ? '\n' : '') + fs.readFileSync(path.join(H, from), 'utf8'));
 }
+// GitHub reads this attribute to leave the harness out of the languages it shows.
+if (!git('check-attr', 'linguist-vendored', 'tools/docs-check.mjs').trim().endsWith(': set')) {
+  throw new Error('tools/docs-check.mjs would be counted as code of the project');
+}
 const board = path.join(D, manifest.core.scaffold.copy.find((c) => c.to === 'docs/').to + 'dev/state.md');
 fs.writeFileSync(board, fs.readFileSync(board, 'utf8').replace('YYYY-MM-DD', new Date().toISOString().slice(0, 10)));
 fs.writeFileSync(path.join(D, 'README.md'), '# smoke\n');
