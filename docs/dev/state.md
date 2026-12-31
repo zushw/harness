@@ -1,9 +1,13 @@
-# State — updated on 2026-12-30
+# State — updated on 2026-12-31
 
 > **Rule of this file: state is REPLACED, never appended** — there is no "before, on…" here. What
 > happened lives in the `git log`.
 
 ## In flight
+
+**An install no longer changes the language GitHub shows for a project, and asks about the licence.** The lines for `.gitattributes` are
+in `position-ingest`, where GitHub had not counted again yet; no other project has them yet. The question about the licence was not yet asked in
+a real install.
 
 **A delivery takes one yes.** The report ends on one question that covers the push, the pull request
 and the merge into the integration branch, and the board no longer records any of the three. Not yet
