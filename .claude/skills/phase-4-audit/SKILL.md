@@ -1,7 +1,7 @@
 ---
 name: phase-4-audit
 effort: medium
-description: Runs the audit gate after the last task and before declaring anything done — each acceptance criterion with its evidence, the risks the change touches, a clean-context pass where authorization, isolation, money or secrets are involved, and the disposition of findings. Use ALWAYS when finishing the tasks of a Stage, before the documentation closing and the final report, and also when the human asks "is it ready?", "did you audit?", "what could have escaped?", asks for a review of a diff before a PR, or when a fix touches authorization, the isolation boundary, money or secrets.
+description: Runs the audit gate after the last task and before declaring anything done — each acceptance criterion with its evidence, the risks the change touches, a clean-context pass where authorization, isolation, money, secrets or outside input are involved, and the disposition of findings. Use ALWAYS when finishing the tasks of a Stage, before the documentation closing and the final report, and also when the human asks "is it ready?", "did you audit?", "what could have escaped?", asks for a review of a diff before a PR, or when a fix touches authorization, the isolation boundary, money, secrets or input from outside.
 ---
 
 # Phase 4 — Audit
@@ -17,9 +17,9 @@ and open only the lines a finding points at.
 1. **For each acceptance criterion**, the line that satisfies it and the test that would fail without
    it, as a table. A criterion with an empty cell is a finding.
 2. **Look at what this change touches, and only that:** who may see or change the data, money and
-   rounding, dates and time zones, what happens when an external call fails, repeated or simultaneous
-   calls, data already stored, contracts other code reads, secrets in logs, limits and boundary
-   values, and whether each test checks what its name says. Where one applies and the way to check it
+   rounding, dates and time zones, where input from outside ends up, what happens when an external
+   call fails, repeated or simultaneous calls, data already stored, contracts other code reads,
+   secrets in logs, limits and boundary values, and whether each test checks what its name says. Where one applies and the way to check it
    is not obvious, open [`references/checklist.md`](references/checklist.md) at that item; a stack
    pack adds `references/audit-addendum.md`.
 3. **Run the suite and compare failures by name**, never by count.
@@ -31,8 +31,9 @@ A claim that something was checked carries the command, the test name or what wa
 
 ## The clean-context pass
 
-It is mandatory when the change touches **authorization, the isolation between owners, money or
-secrets**, for a change large enough that its author cannot hold it whole, and in a delegated Stage.
+It is mandatory when the change touches **authorization, the isolation between owners, money,
+secrets, or input from outside that reaches a query, a command, a page or a file**, for a change
+large enough that its author cannot hold it whole, and in a delegated Stage.
 The **`reviewer` subagent** (`.claude/agents/reviewer.md`) receives the base branch, the acceptance
 criteria and the paths of the documents, and none of the plan or the reasoning: what it cannot
 understand from the diff alone is a finding. Verify what it returns before acting on it.

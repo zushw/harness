@@ -10,6 +10,10 @@ loaded when a screen file is touched. The checks that would make it mechanical a
 `README.md` and wired in no project yet. Not yet read by an agent building a real screen. Products
 that sell or work to bring people back have the `engagement` pack, one skill, not yet used.
 
+**The audit asks where input from outside ends up, and the deploy seed lists what a site needs before
+it is public.** Neither was tried: no run shows an agent missing an injection without the new item,
+and no project was installed with the new seed.
+
 **An install no longer changes the language GitHub shows for a project, and asks about the licence.** The lines for `.gitattributes` are
 in `position-ingest`, where GitHub had not counted again yet; no other project has them yet. The question about the licence was not yet asked in
 a real install.

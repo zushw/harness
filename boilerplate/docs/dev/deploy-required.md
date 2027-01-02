@@ -49,7 +49,26 @@ forgotten, how to verify it ran, and the order relative to the deploy of the cod
      continuously across Stages so a number never means two things. Items that are DECISIONS of
      the human, not steps of the deploy, are marked as such in the title. -->
 
-None.
+### 1 · Open to the internet — before the first public deploy
+
+<!-- For a site or an API that anyone can reach. A project with no such surface deletes this block
+     and writes "None." -->
+
+Each line is done with the command or screen that shows it, or struck out with the reason.
+
+- [ ] HTTPS on every address, and plain HTTP redirected to it
+- [ ] Two-factor sign-in on every panel that controls the system: hosting, domain, repository,
+      database, content manager
+- [ ] Backups made automatically, kept off the server, and **one restore tried**
+- [ ] Nothing sensitive served by the web: environment files, `.git`, database dumps, backups,
+      directory listings. Whatever was exposed has its secrets changed
+- [ ] A ceiling on requests, and where a proxy or firewall stands in front, the server accepting
+      traffic only from it
+- [ ] The server, its runtime and the dependencies up to date, and someone warned of new
+      vulnerabilities in them
+- [ ] Logs kept and read: where a failed sign-in or an error appears, and who looks
+- [ ] Personal data collected, analytics included: privacy policy published and consent asked for
+      non-essential cookies, as the law that applies requires (a **decision** of the human)
 
 ---
 
