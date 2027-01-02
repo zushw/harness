@@ -98,7 +98,7 @@
   },
 
   "packs": {
-    "_readMe": "Stack knowledge. Off by default; chosen at install, one per language of the project. A pack may bring a module of tools/stacks/ (what the hooks cannot know without the language), rules, an audit addendum and a gate extension, and patches tools/harness.config.json. `requires` names packs installed before it. In a patch, tests.filePatterns are joined across packs and every other array replaces.",
+    "_readMe": "Stack knowledge. Off by default; chosen at install, one per language of the project, plus web-ui when it has a web front end and engagement when the product sells or works to bring people back. A pack may bring a module of tools/stacks/ (what the hooks cannot know without the language), rules, an audit addendum and a gate extension, and patches tools/harness.config.json. `requires` names packs installed before it. In a patch, tests.filePatterns are joined across packs and every other array replaces.",
     "javascript": {
       "description": "JavaScript and TypeScript: new dependencies checked on the npm registry, package.json read by name, test file patterns and the Jest report.",
       "copy": [{ "from": "stacks/javascript/stack.mjs", "to": "tools/stacks/javascript.mjs" }],
@@ -129,6 +129,21 @@
       ],
       "configPatch": "stacks/go/harness.config.patch.json",
       "readme": "stacks/go/README.md"
+    },
+    "web-ui": {
+      "description": "Web front end in any framework: a short rule loaded when a screen file is touched, and the screen-review skill with one reference per subject.",
+      "copy": [
+        { "from": "stacks/web-ui/rules/", "to": ".claude/rules/" },
+        { "from": "stacks/web-ui/skills/", "to": ".claude/skills/" }
+      ],
+      "configPatch": "stacks/web-ui/harness.config.patch.json",
+      "readme": "stacks/web-ui/README.md"
+    },
+    "engagement": {
+      "description": "Features meant to bring people back or to sell (streaks, rewards, plans and prices, reminders, rankings): one skill with the limits and the principles by risk. For shops, subscriptions, games and habit apps.",
+      "copy": [{ "from": "stacks/engagement/skills/", "to": ".claude/skills/" }],
+      "configPatch": "stacks/engagement/harness.config.patch.json",
+      "readme": "stacks/engagement/README.md"
     },
     "nestjs-sequelize": {
       "requires": ["javascript"],
