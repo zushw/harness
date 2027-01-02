@@ -5,6 +5,10 @@
 
 ## In flight
 
+**The audit asks where input from outside ends up, and the deploy seed lists what a site needs before
+it is public.** Neither was tried: no run shows an agent missing an injection without the new item,
+and no project was installed with the new seed.
+
 **An install no longer changes the language GitHub shows for a project, and asks about the licence.** The lines for `.gitattributes` are
 in `position-ingest`, where GitHub had not counted again yet; no other project has them yet. The question about the licence was not yet asked in
 a real install.
