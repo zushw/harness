@@ -70,3 +70,12 @@ Each ships with a pause or a way out.
 - "One move left, buy more": it sells to the frustration of nearly finishing.
 - Blurred likes or answers sold back: curiosity used as a lock. If the human decides to have it, the
   hidden data never reaches the device, because a blur in CSS leaks it.
+
+## When NOT to use
+
+- A screen that neither sells nor works to bring people back: an internal or administrative system.
+- A change to such a feature that leaves its mechanics alone: a text, a colour, a defect fix.
+
+## What to load
+
+The feature's contract, how it is measured today, and the `web-ui` rule when it is installed.
