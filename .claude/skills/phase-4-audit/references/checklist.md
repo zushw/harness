@@ -70,3 +70,10 @@ flags something, or when the change falls into the trigger the row names.
     with the test that proves it? Was a `PENDING` decision respected instead of guessed? Does the
     *Test* column point at the created test — and, if the change pinned behaviour that **no** rule
     states, was a new rule born with status and source?
+21. **Input from outside** — follow each value a person or another system sends to where it ends up.
+    A query takes it as a **parameter**, never glued into the text. A page shows it **escaped**, and
+    raw HTML passes a sanitiser. A command takes it as a separate argument, a file path is held
+    inside its folder, and an address the server will call is checked against what is allowed. An
+    upload declares its accepted types and size. A write authenticated by cookie is protected against
+    a request forged by another site. The proof is a test that sends the hostile value
+    (<https://owasp.org/Top10/>).
