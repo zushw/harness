@@ -21,6 +21,8 @@ A change that breaks one of these is not done. "WCAG" is <https://www.w3.org/TR/
 - **The native element:** `button` for an action, `a` for navigation, headings in order.
 - **Every action works by keyboard** (WCAG 2.1.1), with focus visible (WCAG 2.4.7): an outline
   removed gets a replacement in `:focus-visible`.
+- **Every drag or swipe has a way by a single click or tap** (WCAG 2.5.7, 2.5.1); a keyboard
+  alternative does not count for this one.
 - **Every form field has a label** (WCAG 3.3.2); a placeholder is extra text, not the label.
 - **Images carry a text alternative**, empty when decorative (WCAG 1.1.1).
 - **An error is explained in words**, tied to its field (`aria-invalid`, `aria-describedby`):
@@ -39,7 +41,8 @@ A change that breaks one of these is not done. "WCAG" is <https://www.w3.org/TR/
 **Layout**
 
 - **At 320 CSS px nothing scrolls sideways** (WCAG 1.4.10). Tables, maps and code may scroll inside
-  their own box. Fix the width that overflows; `overflow-x: hidden` only hides it.
+  their own box. Long unbroken text, such as an address, wraps (`overflow-wrap: anywhere`). Fix the
+  width that overflows; `overflow-x: hidden` only hides it.
 - **Text at 200% stays whole and usable** (WCAG 1.4.4).
 - **The page holds still while it loads:** images with `width` and `height` or `aspect-ratio`, space
   reserved for late content (<https://web.dev/articles/cls>).
@@ -98,6 +101,15 @@ Follow these; departing from one is said, with the reason.
 - Short button labels, allowed to wrap rather than overflow.
 - Information formatted for reading, and real progress shown ("step 3 of 4").
 - Overlapping elements fade as one group (`opacity` on the parent).
+- When the item that had focus is removed, focus goes to a chosen place: the next item or the list
+  (inference, from focus order, WCAG 2.4.3).
+- An error message stays until it is dealt with; a passing notice pauses while the pointer or focus
+  is on it.
+- An empty state says what happened and offers the next step.
+- A full-height section uses `min-height: 100svh`, which holds still when the browser bar hides.
+- A password's requirements show while it is typed. Length and a blocklist of known passwords, not
+  required symbols or digits: NIST SP 800-63B forbids composition rules and asks for 15 characters
+  when the password is the only factor (<https://pages.nist.gov/800-63-4/sp800-63b.html>).
 - A public page has a `<title>`, `og:title` and `og:image`, rendered on the server or at build time.
 
 **Optimistic update** is the exception: only for an action that is reversible and rarely fails, with
@@ -106,6 +118,7 @@ rollback and a message. Payments and irreversible deletions wait for the server.
 ### Motion
 
 - Animate `transform` and `opacity`; `filter: blur` on small elements only.
+- An animation never blocks a click or a key.
 - Small elements (button, menu, tooltip) finish within 300 ms; a panel or a whole view may take
   longer.
 - Entering eases out; something already on screen that moves eases in and out.
@@ -119,7 +132,9 @@ rollback and a message. Payments and irreversible deletions wait for the server.
 
 Only when asked for or when the design has them: a pulse on save, an element that grows into its
 detail view, a blurred cross-fade between icons, a pressed button at `scale(0.97)`, the next tooltip
-without delay, elastic resistance past an edge, a wipe reveal, a slashed zero in codes. A number
+without delay, elastic resistance past an edge, a wipe reveal, a slashed zero in codes, a highlight that reaches past its text so the item does not shift, a
+gradient with eased stops, hold-to-confirm (never the only way), a celebration for something
+rarely completed. A number
 that rolls is decoration only: money and data change at once, because the values in between are not
 true. `will-change: transform` goes where a jitter was seen. Use the animation library the project
 already has; one effect does not earn a dependency.

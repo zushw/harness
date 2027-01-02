@@ -38,6 +38,9 @@ Three limits of the automatic checks, to know before trusting a pass:
 - Inference: a scan sees only what is on screen, so run it in the empty, error and open-dialog
   states as well as the full one.
 
+In Angular, `@angular/animations` is deprecated since 20.2: use CSS with `animate.enter` and
+`animate.leave` (<https://angular.dev/guide/animations/migration>).
+
 ## What loads the rule
 
 Its `paths:` cover markup, styles, `.tsx`, `.jsx`, `.vue`, `.svelte` and `*.component.ts`. An Angular
@@ -56,3 +59,16 @@ from a standard.
 The three items on the first screen, the saved copy and the slow network come from a fifth document,
 about how long an app takes to open. Its timings cite no source and were left out. They entered
 without a trial: no run shows an agent failing without them.
+
+## Tried and left out
+
+On 2027-01-02, on a small sample, which is a hint and not a proof:
+
+- **A list of signs of a generic screen.** Three screens built by an agent with the rule alone, three
+  with the list too, one model. Gradient text and uppercase labels over headings appeared in none;
+  a grid of identical cards the content did not ask for appeared once, without the list.
+- **The Impeccable detector** (engine 0.1.59). Of eleven defects planted in an Angular component it
+  reported two from the source files, and five from the same content as a built page, with no false
+  alarm on a clean one. Missing alternative text, a missing label, a removed focus outline, a fixed
+  width and a small target went unreported. Its scan of a running page was not tried.
+
