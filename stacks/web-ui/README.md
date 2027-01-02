@@ -52,3 +52,7 @@ changing what gets built: Weber's law, the aesthetic-usability effect, the peak-
 position, the Pareto proportion (it invites inventing usage data), hanging punctuation and movement
 along an arc. The motion values under Default are starting points from one of those documents, not
 from a standard.
+
+The three items on the first screen, the saved copy and the slow network come from a fifth document,
+about how long an app takes to open. Its timings cite no source and were left out. They entered
+without a trial: no run shows an agent failing without them.

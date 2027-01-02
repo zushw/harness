@@ -54,6 +54,11 @@ A change that breaks one of these is not done. "WCAG" is <https://www.w3.org/TR/
   that it is running. Success is shown when the server confirms it.
 - **A failed submission keeps what was typed**, and one click sends once.
 - **A destructive action is confirmed or can be undone.**
+- **The first screen waits only for what it shows,** and requests that do not depend on each other
+  go out together.
+- **A copy saved on the device is for display only:** the server decides access, logout and account
+  switch erase it, and what depends on the date expires with it.
+- **A view that fetches is tried on a slow network** (the browser's network throttling).
 
 **Honesty**
 
