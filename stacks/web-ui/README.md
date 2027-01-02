@@ -5,8 +5,12 @@ for a project that has a web front end, beside the pack of its language.
 
 | File | Lands at | What it is |
 |---|---|---|
-| `rules/web-ui.md` | `.claude/rules/web-ui.md` | the rule, loaded when a screen file is touched: required, weighs the most, default, optional |
+| `rules/web-ui.md` | `.claude/rules/web-ui.md` | short, loaded when a screen file is touched: what is required in any change, and which reference to read per subject |
+| `skills/screen-review/` | `.claude/skills/screen-review/` | the review before done or before a merge, and the references: one file per subject, with its required and default items |
 | `harness.config.patch.json` | merged into `tools/harness.config.json` | nothing yet: the checks below depend on tools the project has to choose |
+
+A detail lives in one reference, read both when building (the rule points to it) and when reviewing
+(the skill reads it). A line moves up to the rule when a real session misses it without it.
 
 ## Making the required items mechanical
 
@@ -43,9 +47,10 @@ In Angular, `@angular/animations` is deprecated since 20.2: use CSS with `animat
 
 ## What loads the rule
 
-Its `paths:` cover markup, styles, `.tsx`, `.jsx`, `.vue`, `.svelte` and `*.component.ts`. An Angular
-component with an inline template and no `.component` in its name is not matched: add the project's
-pattern to `paths:`.
+Its `paths:` cover markup, styles, `.tsx`, `.jsx`, `.vue`, `.svelte`, `*.component.ts` and
+`src/app/**/*.ts`: the Angular style guide names a component `user-profile.ts`
+(<https://angular.dev/style-guide>), so a service under `src/app` loads the rule too. A project that
+keeps its components elsewhere adds its folder to `paths:`.
 
 ## Where it comes from
 

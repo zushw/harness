@@ -22,6 +22,7 @@ and open only the lines a finding points at.
    secrets in logs, limits and boundary values, and whether each test checks what its name says. Where one applies and the way to check it
    is not obvious, open [`references/checklist.md`](references/checklist.md) at that item; a stack
    pack adds `references/audit-addendum.md`.
+   A diff that touches screens also runs the skill `screen-review`, where a pack installed it.
 3. **Run the suite and compare failures by name**, never by count.
 4. **Report each finding** with its file, its line and what goes wrong. Leave out what does not apply.
 

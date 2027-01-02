@@ -131,8 +131,11 @@
       "readme": "stacks/go/README.md"
     },
     "web-ui": {
-      "description": "Web front end in any framework: one rule for screens and components (accessibility, layout, states, consistency, motion), loaded when a screen file is touched.",
-      "copy": [{ "from": "stacks/web-ui/rules/", "to": ".claude/rules/" }],
+      "description": "Web front end in any framework: a short rule loaded when a screen file is touched, and the screen-review skill with one reference per subject.",
+      "copy": [
+        { "from": "stacks/web-ui/rules/", "to": ".claude/rules/" },
+        { "from": "stacks/web-ui/skills/", "to": ".claude/skills/" }
+      ],
       "configPatch": "stacks/web-ui/harness.config.patch.json",
       "readme": "stacks/web-ui/README.md"
     },

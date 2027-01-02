@@ -275,10 +275,15 @@ function scratch(dir, ...packs) {
   try {
     execFileSync('git', ['init', '-q', D]);
     fs.cpSync(path.join(ROOT, 'stacks/web-ui/rules'), path.join(D, '.claude/rules'), { recursive: true });
-    for (const f of ['index.html', 'src/app/pay.component.ts', 'src/app/pay.component.scss', 'src/Pay.tsx', 'src/Pay.vue'])
+    for (const f of ['index.html', 'src/app/pay.component.ts', 'src/app/user-profile.ts', 'src/app/pay.component.scss', 'src/Pay.tsx', 'src/Pay.vue'])
       pass(injected(f), `[web-ui rule loads] ${f}`);
-    for (const f of ['src/app/pay.service.ts', 'server/main.py', 'README.md'])
+    for (const f of ['src/pay/pay.service.ts', 'server/main.py', 'README.md'])
       pass(!injected(f), `[web-ui rule stays out] ${f}`);
+    // the rule sends the agent to these files: each one it names exists, and each one is named
+    const rule = fs.readFileSync(path.join(ROOT, 'stacks/web-ui/rules/web-ui.md'), 'utf8');
+    const named = [...rule.matchAll(/`([a-z-]+\.md)` \|/g)].map((m) => m[1]).sort();
+    const there = fs.readdirSync(path.join(ROOT, 'stacks/web-ui/skills/screen-review/references')).sort();
+    pass(named.length > 0 && named.join() === there.join(), '[web-ui] the rule names exactly the references that exist', `${named} / ${there}`);
   } finally {
     fs.rmSync(D, { recursive: true, force: true });
     for (const s of sessions) fs.rmSync(path.join(os.tmpdir(), `claude-rules-injected-${s}.json`), { force: true });

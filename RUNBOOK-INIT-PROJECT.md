@@ -193,11 +193,12 @@ add by hand, and the source folders in its patch are the usual ones, not necessa
 cp "$H/stacks/go/go-junit.mjs" tools/
 ```
 
-A web front end takes the `web-ui` rule; its `README.md` says which tools turn the required items
-into checks:
+A web front end takes the `web-ui` rule and the `screen-review` skill; the pack's `README.md` says
+which tools turn the required items into checks:
 
 ```bash
 cp "$H/stacks/web-ui/rules/"*.md .claude/rules/
+cp -r "$H/stacks/web-ui/skills/." .claude/skills/
 ```
 
 A product that sells or works to bring people back can also take the `engagement` skill:

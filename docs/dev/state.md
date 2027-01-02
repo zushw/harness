@@ -5,8 +5,8 @@
 
 ## In flight
 
-**A web front end has its own pack, `web-ui`:** one rule for screens,
-loaded when a screen file is touched. The checks that would make it mechanical are described in its
+**A web front end has its own pack, `web-ui`:** a short rule loaded when a screen file is touched,
+that says which reference to read per subject, and the `screen-review` skill. The checks that would make it mechanical are described in its
 `README.md` and wired in no project yet. Not yet read by an agent building a real screen. Products
 that sell or work to bring people back have the `engagement` pack, one skill, not yet used.
 
