@@ -7,7 +7,8 @@
 
 **A web front end has its own pack, `web-ui`:** one rule for screens,
 loaded when a screen file is touched. The checks that would make it mechanical are described in its
-`README.md` and wired in no project yet. Not yet read by an agent building a real screen.
+`README.md` and wired in no project yet. Not yet read by an agent building a real screen. Products
+that sell or work to bring people back have the `engagement` pack, one skill, not yet used.
 
 **An install no longer changes the language GitHub shows for a project, and asks about the licence.** The lines for `.gitattributes` are
 in `position-ingest`, where GitHub had not counted again yet; no other project has them yet. The question about the licence was not yet asked in
@@ -74,7 +75,7 @@ run does not settle the cost.
 and what its shell commands wrote, and a failing test or check holds the turn twice.
 
 **The core knows no language; a stack pack adds it.** The hooks load `tools/stacks/*.mjs`; the
-`javascript`, `python`, `java` and `go` packs are chosen at install, and `web-ui` for a front end. The suite gate reads Jest's JSON or
+`javascript`, `python`, `java` and `go` packs are chosen at install, `web-ui` for a front end and `engagement` for a product that sells or brings people back. The suite gate reads Jest's JSON or
 JUnit XML, and an edit to a dependency manifest is asked about with or without a pack. The core
 still carries default patterns of several ecosystems for test commands and test weakening, as a
 fallback. No pack yet for other languages, and the `java` pack does not read a Gradle manifest by

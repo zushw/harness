@@ -27,6 +27,17 @@ a new development dependency, so the human decides.
   320 px asserting that `scrollWidth` does not pass `clientWidth`. Add its command to
   `verification.stop.commands`.
 
+Three limits of the automatic checks, to know before trusting a pass:
+
+- **Contrast and width need a real browser.** New Angular projects run unit tests in Vitest with
+  jsdom (<https://angular.dev/guide/testing>), where axe's `color-contrast` rule is known not to work
+  (<https://github.com/dequelabs/axe-core>); inference: jsdom lays nothing out, so the 320 px case
+  belongs in the browser too.
+- **axe ships its `target-size` rule disabled**
+  (<https://github.com/dequelabs/axe-core/blob/develop/doc/rule-descriptions.md>): enable it.
+- Inference: a scan sees only what is on screen, so run it in the empty, error and open-dialog
+  states as well as the full one.
+
 ## What loads the rule
 
 Its `paths:` cover markup, styles, `.tsx`, `.jsx`, `.vue`, `.svelte` and `*.component.ts`. An Angular

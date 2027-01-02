@@ -43,6 +43,9 @@ A change that breaks one of these is not done. "WCAG" is <https://www.w3.org/TR/
 - **Text at 200% stays whole and usable** (WCAG 1.4.4).
 - **The page holds still while it loads:** images with `width` and `height` or `aspect-ratio`, space
   reserved for late content (<https://web.dev/articles/cls>).
+- **Controls stay put while the page is used:** an error message, a label that changes (Save →
+  Saving…) and a number that updates keep what is around them where it was (reserved space, stable
+  width, `font-variant-numeric: tabular-nums`).
 
 **States and data**
 
@@ -51,6 +54,15 @@ A change that breaks one of these is not done. "WCAG" is <https://www.w3.org/TR/
   that it is running. Success is shown when the server confirms it.
 - **A failed submission keeps what was typed**, and one click sends once.
 - **A destructive action is confirmed or can be undone.**
+
+**Honesty**
+
+- **Urgency, scarcity and proof are real:** a countdown, a stock count, a "was" price, a rating or a
+  number of people comes from real data, and a deadline expires when it says so. In Brazil, false
+  advertising is forbidden by art. 37 of the consumer code
+  (<https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm>).
+- **Before paying, the person sees** the amount charged, how often it renews and how to cancel, and
+  cancelling is as easy as subscribing.
 
 **Consistency**
 

@@ -170,6 +170,7 @@ that depend on the kind of project.
 | Go | `go` | |
 | NestJS + Sequelize | `nestjs-sequelize` | `javascript` |
 | Web front end, any framework | `web-ui` | |
+| Shop, subscription, game or habit app | `engagement` | |
 
 For each language pack, copy its module and its rules, when it has any, then merge its
 `harness.config.patch.json` into `tools/harness.config.json`: the `tests.filePatterns` of several
@@ -194,6 +195,12 @@ into checks:
 
 ```bash
 cp "$H/stacks/web-ui/rules/"*.md .claude/rules/
+```
+
+A product that sells or works to bring people back can also take the `engagement` skill:
+
+```bash
+cp -r "$H/stacks/engagement/skills/." .claude/skills/
 ```
 
 The NestJS pack, on top of `javascript`:
