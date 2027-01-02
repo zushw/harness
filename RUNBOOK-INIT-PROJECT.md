@@ -158,8 +158,8 @@ Keep it under 200 lines. What is derivable from the code does not belong here.
 ## 6. The stack packs
 
 Ask the human which languages the project is written in, and whether it is a back end, a front end
-or both. Install one pack per language and nothing else; a language with no pack keeps the core
-checks, which ask about its manifest without reading it. Today only the NestJS pack carries rules
+or both. Install one pack per language, plus `web-ui` for a web front end; a language with no pack keeps the core
+checks, which ask about its manifest without reading it. The NestJS and `web-ui` packs carry rules
 that depend on the kind of project.
 
 | Language or stack | Pack | Requires |
@@ -169,6 +169,7 @@ that depend on the kind of project.
 | Java, Kotlin (Maven or Gradle) | `java` | |
 | Go | `go` | |
 | NestJS + Sequelize | `nestjs-sequelize` | `javascript` |
+| Web front end, any framework | `web-ui` | |
 
 For each language pack, copy its module and its rules, when it has any, then merge its
 `harness.config.patch.json` into `tools/harness.config.json`: the `tests.filePatterns` of several
@@ -186,6 +187,13 @@ add by hand, and the source folders in its patch are the usual ones, not necessa
 
 ```bash
 cp "$H/stacks/go/go-junit.mjs" tools/
+```
+
+A web front end takes the `web-ui` rule; its `README.md` says which tools turn the required items
+into checks:
+
+```bash
+cp "$H/stacks/web-ui/rules/"*.md .claude/rules/
 ```
 
 The NestJS pack, on top of `javascript`:

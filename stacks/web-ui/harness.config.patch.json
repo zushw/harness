@@ -1,0 +1,6 @@
+{
+  "_readMe": [
+    "The web-ui pack changes no key of tools/harness.config.json: the checks that would go under",
+    "verification need tools the project chooses. stacks/web-ui/README.md says what to add."
+  ]
+}
