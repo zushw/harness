@@ -11,7 +11,6 @@ departing from a **Default** one is said, with the reason.
   the page (WCAG 4.1.3).
 - **A modal keeps focus inside, closes on Escape and gives focus back:** the project's dialog
   component, or `<dialog>` with `showModal()`.
-- **A destructive action is confirmed or can be undone.**
 
 ## Default
 

@@ -33,13 +33,14 @@ A change that breaks one of these is not done. "WCAG" is <https://www.w3.org/TR/
 - **Controls stay put while the page is used:** an error message, a label that changes (Save →
   Saving…) and a number that updates keep what is around them where it was (reserved space, stable
   width, `font-variant-numeric: tabular-nums`).
+- **A destructive action is confirmed or can be undone.**
 - **Loading, empty, error and success** exist for every view that fetches or sends.
 - **The project's colours, spacing, type and components.** A new token or component is proposed to
   the human first.
 - **The more often it is used, the less it animates.** Keyboard navigation, command palettes, menus
   and constantly used lists change instantly. This beats every effect below.
 
-## Read before writing, when the change touches
+## Read before planning or writing, when the change touches
 
 The files are in `.claude/skills/screen-review/references/`, and each holds required items of its own.
 
@@ -55,4 +56,4 @@ The files are in `.claude/skills/screen-review/references/`, and each holds requ
 
 ## Before saying it is done
 
-Run the skill `screen-review`.
+Call the skill `screen-review` with the Skill tool: opening its file is not running it.
