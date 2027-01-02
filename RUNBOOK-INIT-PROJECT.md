@@ -70,6 +70,9 @@ the keys.
 If a destination folder already exists (a `docs/` with content), copy file by file and keep yours;
 the seeds are skeletons, and `RUNBOOK-ADOPT-EXISTING.md` says how existing documents map onto them.
 
+`docs/dev/deploy-required.md` arrives with one pending block, for what must be true before a site or
+an API is open to the internet. A project with no such surface deletes it.
+
 **The licence is a question for the human, asked here:** is the repository public, or will it be? Then, with
 their yes and never for the code of a company:
 

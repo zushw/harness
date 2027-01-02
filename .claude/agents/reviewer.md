@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews a diff in clean context — without the reasoning that produced it — against the acceptance criteria, the normative documents of the area and the real test output. Use for the clean-context pass of the Phase 4 audit, before a pull request, and whenever a change touches authorization, the isolation boundary, money or secrets.
+description: Reviews a diff in clean context — without the reasoning that produced it — against the acceptance criteria, the normative documents of the area and the real test output. Use for the clean-context pass of the Phase 4 audit, before a pull request, and whenever a change touches authorization, the isolation boundary, money, secrets or input from outside.
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: high
