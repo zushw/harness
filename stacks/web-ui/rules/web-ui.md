@@ -31,6 +31,10 @@ A change that breaks one of these is not done. "WCAG" is <https://www.w3.org/TR/
 - **A modal keeps focus inside, closes on Escape and gives focus back:** the project's dialog
   component, or `<dialog>` with `showModal()`.
 - **`prefers-reduced-motion`** turns movement, scale and blur into an instant change or a short fade.
+- **What moves on its own can be paused, stopped or hidden** when it sits beside other content:
+  movement, blinking or scrolling that lasts over 5 seconds, and content that updates itself,
+  however briefly (WCAG 2.2.2).
+- **Nothing flashes more than three times in a second** (WCAG 2.3.1).
 
 **Layout**
 
@@ -77,18 +81,31 @@ Follow these; departing from one is said, with the reason.
 - Short button labels, allowed to wrap rather than overflow.
 - Information formatted for reading, and real progress shown ("step 3 of 4").
 - Overlapping elements fade as one group (`opacity` on the parent).
-- Animation of `transform` and `opacity`; `filter: blur` on small elements only.
 - A public page has a `<title>`, `og:title` and `og:image`, rendered on the server or at build time.
 
 **Optimistic update** is the exception: only for an action that is reversible and rarely fails, with
 rollback and a message. Payments and irreversible deletions wait for the server.
 
+### Motion
+
+- Animate `transform` and `opacity`; `filter: blur` on small elements only.
+- Small elements (button, menu, tooltip) finish within 300 ms; a panel or a whole view may take
+  longer.
+- Entering eases out; something already on screen that moves eases in and out.
+- An element enters from about `scale(0.95)` with `opacity: 0`, not from zero.
+- A menu or popover grows from its trigger (`transform-origin`).
+- Hover effects sit under `@media (hover: hover)`, and nothing is reachable by hover alone.
+- A hover that moves an element is detected on the parent and moves the child, so it does not flicker.
+- A staggered entrance is for a view seen rarely, with the whole sequence capped.
+
 ## Optional effects
 
 Only when asked for or when the design has them: a pulse on save, an element that grows into its
-detail view, a blurred cross-fade between icons, elastic resistance past an edge, a wipe reveal, a
-slashed zero in codes. Use the animation library the project already has; one effect does not earn a
-dependency.
+detail view, a blurred cross-fade between icons, a pressed button at `scale(0.97)`, the next tooltip
+without delay, elastic resistance past an edge, a wipe reveal, a slashed zero in codes. A number
+that rolls is decoration only: money and data change at once, because the values in between are not
+true. `will-change: transform` goes where a jitter was seen. Use the animation library the project
+already has; one effect does not earn a dependency.
 
 ## Before saying it is done
 

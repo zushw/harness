@@ -35,7 +35,9 @@ pattern to `paths:`.
 
 ## Where it comes from
 
-Three working documents on interface rules, cut down: repeated rules were merged, taste became
+Four working documents on interface rules, cut down: repeated rules were merged, taste became
 optional, and the numbers were checked against WCAG 2.2 and web.dev on 2027-01-02. Left out for not
 changing what gets built: Weber's law, the aesthetic-usability effect, the peak-end rule, serial
-position, the Pareto proportion (it invites inventing usage data) and hanging punctuation.
+position, the Pareto proportion (it invites inventing usage data), hanging punctuation and movement
+along an arc. The motion values under Default are starting points from one of those documents, not
+from a standard.
